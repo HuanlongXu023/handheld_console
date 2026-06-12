@@ -1,0 +1,372 @@
+================================================================================
+  TRE_Flowers GUI 全部 lv_*_create 对象汇总 (App + Components)
+  生成日期: 2026-06-08
+================================================================================
+
+说明:
+  - 统计范围: GUI\App\ + GUI\Components\ 所有 .c 源文件
+  - 仅统计由 lv_*_create() 函数创建出来的 LVGL 对象 (含 lv_timer_create)
+  - 注释掉的代码不计入 (如 gui_main.c:269 的 lv_img_create)
+  - 自定义组件(如 lv_adjust_slider_create)内部会再调用 lv_*_create,
+    这些嵌套对象也一并展开统计
+
+================================================================================
+  第一部分: GUI\App 页面直接创建的 lv_*_create 对象
+================================================================================
+
+------------------------------------------------------------------------
+1. gui_port.c  --  底层/端口层  (2)
+------------------------------------------------------------------------
+  Ln  85: lv_obj_create(NULL)                -> page->root
+  Ln 231: lv_timer_create(gui_memlog_task)   -> lv_timer (1000ms)
+  类型: objx1, timerx1
+
+------------------------------------------------------------------------
+2. gui_logo.c  --  PAGE_LOGO (2)
+------------------------------------------------------------------------
+  Ln  19: lv_label_create(page_self_root)  -> label_logo
+  Ln  43: lv_img_create(page_self_root)    -> logo_img
+  类型: labelx1, imgx1
+
+------------------------------------------------------------------------
+3. gui_main.c  --  PAGE_MAIN 主时钟页 (16)
+------------------------------------------------------------------------
+  Ln 276: lv_obj_create(page_self_root)       -> cont_time_row (局部变量)
+  Ln 302: lv_roller_create(cont_time_row)     -> lv_objs->roller_hour
+  Ln 320: lv_label_create(cont_time_row)      -> lv_objs->label_min_dot
+  Ln 334: lv_roller_create(cont_time_row)     -> lv_objs->roller_min
+  Ln 342: lv_label_create(cont_time_row)      -> lv_objs->label_sec_dot
+  Ln 347: lv_roller_create(cont_time_row)     -> lv_objs->roller_sec
+  Ln 356: lv_bar_create(page_self_root)       -> lv_objs->bar_sec
+  Ln 377: lv_label_create(page_self_root)     -> lv_objs->label_date
+  Ln 392: lv_obj_create(page_self_root)       -> lv_objs->cont_thp
+  Ln 399: lv_label_create(lv_objs->cont_thp)  -> lv_objs->label_temp
+  Ln 406: lv_bar_create(lv_objs->cont_thp)    -> lv_objs->bar_temp
+  Ln 414: lv_label_create(lv_objs->cont_thp)  -> lv_objs->label_humi
+  Ln 421: lv_bar_create(lv_objs->cont_thp)    -> lv_objs->bar_humi
+  Ln 428: lv_meter_create(page_self_root)     -> lv_objs->meter_press
+  Ln 441: lv_label_create(lv_objs->meter_press) -> lv_objs->label_press
+  Ln 467: lv_timer_create(timer_task,500ms)   -> lv_timer
+  类型: objx2, rollerx3, labelx6, barx3, meterx1, timerx1
+
+------------------------------------------------------------------------
+4. gui_apps.c  --  PAGE_APPS 应用列表页 (19, 含循环x16)
+------------------------------------------------------------------------
+  Ln 163: lv_obj_create(page_self_root)     -> cont_row_app
+  [循环 i=0..7, 共8个应用, 每个创建:]
+  Ln 181: lv_obj_create(cont_row_app)  x8   -> obj (局部变量)
+  Ln 192: lv_label_create(obj)         x8   -> label (局部变量)
+  Ln 201: lv_label_create(page_self_root)   -> label_name
+  类型: objx9 (1+8), labelx9 (1+8)
+
+------------------------------------------------------------------------
+5. gui_app_about.c  --  PAGE_APP_ABOUT 关于页 (2)
+------------------------------------------------------------------------
+  Ln  34: lv_qrcode_create(page_self_root) -> lv_qr
+  Ln  38: lv_label_create(page_self_root)  -> label_info
+  类型: qrcodex1, labelx1
+
+------------------------------------------------------------------------
+6. gui_app_book.c  --  PAGE_APP_BOOK 阅读器页 (12)
+------------------------------------------------------------------------
+  Ln 408: lv_obj_create(page_self_root)       -> cont_setting
+  Ln 417: lv_label_create(cont_setting)       -> label_back
+  Ln 422: lv_btn_create(cont_setting)         -> btn_black
+  Ln 430: lv_btn_create(cont_setting)         -> btn_white
+  Ln 438: lv_btn_create(cont_setting)         -> btn_eyecare
+  Ln 447: lv_label_create(cont_setting)       -> label_font
+  Ln 453: lv_btn_create(cont_setting)         -> btn_black (重新赋值)
+  Ln 461: lv_btn_create(cont_setting)         -> btn_white (重新赋值)
+  Ln 475: lv_label_create(page_self_root)     -> label_txt
+  Ln 489: lv_msgbox_create(page_self_root)    -> mbox_warning
+  Ln 494: lv_bookmenu_create(page_self_root)  -> menu      [-> Components C6]
+  Ln 495: lv_bookshelf_create(page_self_root) -> shelf     [-> Components C7]
+  类型: objx1, labelx3, btnx5, msgboxx1, (bookmenu+bookshelf 见第二部分)
+
+
+------------------------------------------------------------------------
+7. gui_app_arduboy.c  --  PAGE_APP_ARDUBOY (1)
+------------------------------------------------------------------------
+  Ln 178: lv_list_create(page_self_root)    -> list_game
+  类型: listx1
+
+------------------------------------------------------------------------
+9. gui_app_setting.c  --  PAGE_APP_SETTING 设置页 (35)
+------------------------------------------------------------------------
+  Ln 157: lv_arc_load_create(page_self_root)          -> lv_objs->arc_load       [-> C4]
+  Ln 295: lv_mymsgbox_create(&param, msgbox_event_cb) -> (弹窗)                  [-> C5]
+  Ln 316: lv_adjust_slider_create(page_self_root,...) -> (滑动条1)               [-> C3]
+  Ln 331: lv_adjust_slider_create(page_self_root,...) -> (滑动条2)               [-> C3]
+  Ln 346: lv_adjust_slider_create(page_self_root,...) -> (滑动条3)               [-> C3]
+  Ln 351: lv_alarm_list_create(page_self_root,...)    -> (闹钟列表)              [-> C8]
+  Ln 362: lv_mymsgbox_create(&param, msgbox_event_cb) -> (弹窗)                  [-> C5]
+  Ln 381: lv_obj_create(page_self_root)               -> lv_objs->cont_setting
+  Ln 391: lv_label_create(lv_objs->cont_setting)      -> label_id
+  Ln 399: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_id
+  Ln 407: lv_label_create(lv_objs->btn_id)            -> label
+  Ln 413: lv_label_create(lv_objs->cont_setting)      -> lv_objs->label_language
+  Ln 419: lv_switch_create(lv_objs->cont_setting)     -> lv_objs->sw_language
+  Ln 426: lv_label_create(lv_objs->cont_setting)      -> label_buzzer
+  Ln 432: lv_switch_create(lv_objs->cont_setting)     -> lv_objs->sw_buzzer
+  Ln 439: lv_label_create(lv_objs->cont_setting)      -> label_alarm
+  Ln 445: lv_switch_create(lv_objs->cont_setting)     -> lv_objs->sw_alarm
+  Ln 452: lv_label_create(lv_objs->cont_setting)      -> lv_objs->label_font
+  Ln 458: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_font
+  Ln 466: lv_label_create(lv_objs->btn_font)          -> label
+  Ln 472: lv_label_create(lv_objs->cont_setting)      -> label_bl
+  Ln 478: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_lcdbl
+  Ln 486: lv_label_create(lv_objs->btn_lcdbl)         -> label
+  Ln 492: lv_label_create(lv_objs->cont_setting)      -> label_slock
+  Ln 498: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_lcdlock
+  Ln 506: lv_label_create(lv_objs->btn_lcdlock)       -> label
+  Ln 512: lv_label_create(lv_objs->cont_setting)      -> label_audio
+  Ln 518: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_audio
+  Ln 526: lv_label_create(lv_objs->btn_audio)         -> label
+  Ln 532: lv_label_create(lv_objs->cont_setting)      -> label_alarm_list
+  Ln 538: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_alarmlist
+  Ln 546: lv_label_create(lv_objs->btn_alarmlist)     -> label
+  Ln 552: lv_label_create(lv_objs->cont_setting)      -> label_reset
+  Ln 558: lv_btn_create(lv_objs->cont_setting)        -> lv_objs->btn_reset
+  Ln 566: lv_label_create(lv_objs->btn_reset)         -> label
+  类型: objx1, labelx15, btnx7, switchx3, (arc_load+msgbox+slider+alarm_list 见第二部分)
+
+------------------------------------------------------------------------
+10. gui_app_calc.c  --  PAGE_APP_CALC 计算器页 (3)
+------------------------------------------------------------------------
+  Ln  78: lv_label_create(page_self_root)     -> lv_enter_label
+  Ln  87: lv_label_create(page_self_root)     -> lv_result_label
+  Ln  96: lv_btnmatrix_create(page_self_root) -> lv_btnm
+  类型: labelx2, btnmatrixx1
+
+------------------------------------------------------------------------
+11. gui_app_calendar.c  --  PAGE_APP_CALENDAR 日历页 (3)
+------------------------------------------------------------------------
+  Ln 106: lv_calendar_create(page_self_root)          -> calendar
+  Ln 112: lv_calendar_header_arrow_create(calendar)   -> (箭头按钮)
+  Ln 126: lv_label_create(page_self_root)             -> label_date
+  类型: calendarx1, calendar_header_arrowx1, labelx1
+
+------------------------------------------------------------------------
+12. gui_app_gps.c  --  PAGE_APP_GPS GPS页 (1)
+------------------------------------------------------------------------
+  Ln  18: gps_table_create(page_self_root) -> gps_tabv  [-> C9, 内部展开15个]
+
+------------------------------------------------------------------------
+13. gui_app_nes.c / gui_app_game.c / gui_app_fm.c  --  无 lv_*_create
+------------------------------------------------------------------------
+
+
+================================================================================
+  第二部分: GUI\Components 组件内部 lv_*_create 对象
+================================================================================
+
+------------------------------------------------------------------------
+C1. com_status_bar.c  --  status_bar_instance() -> statusbar_init()  (7)
+     (全局单例, gui_port.c:171 创建, 所有页面共享)
+------------------------------------------------------------------------
+  Ln 133: lv_obj_create(lv_scr_act())           -> statusbar->bar
+  Ln 143: lv_label_create(statusbar->bar)       -> label_time
+  Ln 152: lv_bar_create(statusbar->bar)         -> bat_bar
+  Ln 172: lv_label_create(statusbar->bar)       -> label_alarm
+  Ln 181: lv_label_create(statusbar->bar)       -> label_sound
+  Ln 190: lv_label_create(statusbar->bar)       -> label_title
+  Ln 198: lv_timer_create(statusbar_time_task)  -> lv_timer (1200ms)
+  内部合计: objx1, labelx4, barx1, timerx1 = 7
+  调用者: gui_port.c (单例初始化), 所有页面通过 status_bar->xxx() 引用
+
+------------------------------------------------------------------------
+C2. com_file_expolrer.c  --  file_explorer_instance() -> explorer_init()  (7)
+     (全局单例, gui_port.c:170 创建, book/music/nes/setting 页面复用)
+------------------------------------------------------------------------
+  Ln 516: lv_obj_create(lv_scr_act())                 -> file_explorer->file_root
+  Ln 522: lv_label_create(file_explorer->file_root)   -> label_prev
+  Ln 528: lv_label_create(file_explorer->file_root)   -> label_next
+  Ln 534: lv_label_create(file_explorer->file_root)   -> label_path
+  Ln 542: lv_list_create(file_explorer->file_root)    -> list_file
+  Ln 552: lv_label_create(file_explorer->file_root)   -> label_size
+  Ln 558: lv_label_create(file_explorer->file_root)   -> label_sd_size
+  内部合计: objx1, labelx5, listx1 = 7
+  调用者: gui_port.c (单例初始化), book/music/nes/setting 页通过 file_manager->xxx() 引用
+
+------------------------------------------------------------------------
+C3. com_adjust_slider.c  --  lv_adjust_slider_create()  (4 / 每次调用)
+------------------------------------------------------------------------
+  Ln  49: lv_obj_create(parent)       -> lv_cont
+  Ln  56: lv_label_create(lv_cont)    -> label (标题)
+  Ln  61: lv_slider_create(lv_cont)   -> slider
+  Ln  71: lv_label_create(lv_cont)    -> label_val (数值)
+  每次调用合计: objx1, labelx2, sliderx1 = 4
+  调用者: gui_app_setting.c 调用3次 -> 3x4 = 12 个嵌套对象
+
+------------------------------------------------------------------------
+C4. com_arc_load.c  --  lv_arc_load_create()  (3 / 每次调用)
+------------------------------------------------------------------------
+  Ln  12: lv_obj_create(parent)       -> arc_cont
+  Ln  17: lv_arc_create(arc_cont)     -> arc
+  Ln  27: lv_label_create(arc_cont)   -> label
+  每次调用合计: objx1, arcx1, labelx1 = 3
+  调用者: gui_app_setting.c 调用1次 -> 3 个嵌套对象
+
+------------------------------------------------------------------------
+C5. com_msgbox.c  --  lv_mymsgbox_create()  (1 / 每次调用)
+------------------------------------------------------------------------
+  Ln  48: lv_msgbox_create(param->parent,...) -> mbox
+  每次调用合计: msgboxx1 = 1
+  调用者: gui_app_setting.c x2, com_gps_tabview.c x1 (GPS时间同步确认)
+
+------------------------------------------------------------------------
+C6. com_book_menu.c  --  lv_bookmenu_create()  (9 / 每次调用)
+------------------------------------------------------------------------
+  Ln  99: lv_obj_create(parent)           -> book_menu->menu
+  Ln 109: lv_btn_create(book_menu->menu)  -> btn (书架)
+  Ln 116: lv_label_create(btn)            -> label
+  Ln 123: lv_btn_create(book_menu->menu)  -> btn (保存)
+  Ln 130: lv_label_create(btn)            -> label
+  Ln 137: lv_btn_create(book_menu->menu)  -> btn (文件)
+  Ln 144: lv_label_create(btn)            -> label
+  Ln 151: lv_btn_create(book_menu->menu)  -> btn (设置)
+  Ln 158: lv_label_create(btn)            -> label
+  每次调用合计: objx1, btnx4, labelx4 = 9
+  调用者: gui_app_book.c x1 -> 9 个嵌套对象
+
+------------------------------------------------------------------------
+C7. com_book_shelf.c  --  lv_bookshelf_create()  (5 + N*2, N=已保存书籍数)
+------------------------------------------------------------------------
+  基础部分 (lv_bookshelf_create):
+  Ln 330: lv_obj_create(parent)              -> book_shelf->shelf
+  Ln 336: lv_obj_create(book_shelf->shelf)   -> cont_shelf
+  Ln 347: lv_label_create(book_shelf->shelf) -> label_name
+  Ln 357: lv_label_create(book_shelf->shelf) -> label ("Del")
+  Ln 365: lv_label_create(book_shelf->shelf) -> label ("Open")
+  基础合计: objx2, labelx3 = 5
+
+  动态部分 (shelf_add_book, 每本书):
+  Ln 115: lv_btn_create(cont_shelf)   -> btn
+  Ln 125: lv_label_create(btn)        -> label
+  每本书合计: btnx1, labelx1 = 2
+
+  调用者: gui_app_book.c x1 -> 5 + N*2 个嵌套对象
+
+------------------------------------------------------------------------
+C8. com_alarm_list.c  --  lv_alarm_list_create()  (1 + 3 按需)
+------------------------------------------------------------------------
+  基础部分:
+  Ln 180: lv_list_create(parent)  -> list_alarm
+  基础合计: listx1 = 1
+
+  按需弹窗 (lv_time_btnmx_create, 用户点击闹钟项时触发):
+  Ln 142: lv_obj_create(parent)        -> time_cont
+  Ln 149: lv_label_create(time_cont)   -> label_time
+  Ln 157: lv_btnmatrix_create(time_cont) -> btnm1
+  按需合计: objx1, labelx1, btnmatrixx1 = 3
+
+  调用者: gui_app_setting.c x1 -> 1 (+3 按需弹窗)
+
+------------------------------------------------------------------------
+C9. com_gps_tabview.c  --  gps_table_create() -> gps_table_init()  (15)
+------------------------------------------------------------------------
+  gps_table_init():
+  Ln 594: lv_obj_create(root)             -> gps_table->gps_root
+  Ln 601: lv_tabview_create(...)          -> tabview
+  tab_satellite_map_init():
+  Ln 505: lv_canvas_create(parent)        -> canvas_map
+  Ln 508: lv_label_create(parent)         -> label_sat_info
+  tab_satellite_data_init():
+  Ln 529: lv_label_create(parent)         -> label_obj (Date)
+  Ln 535: lv_label_create(parent)         -> label_obj (UTC Time)
+  Ln 541: lv_label_create(parent)         -> label_obj (Longitude)
+  Ln 547: lv_label_create(parent)         -> label_obj (Latitude)
+  Ln 553: lv_label_create(parent)         -> label_obj (Sat use)
+  Ln 559: lv_label_create(parent)         -> label_obj (Altitude)
+  Ln 566: lv_label_create(parent)         -> label_obj (Now time)
+  Ln 583: lv_btn_create(parent)           -> btn_time_sync
+  Ln 587: lv_label_create(btn_time_sync)  -> label_obj (Time Sync)
+  Ln 620: lv_timer_create(gps_time_task)  -> lv_timer (1000ms)
+  内部合计: objx1, tabviewx1, canvasx1, labelx10, btnx1, timerx1 = 15
+
+  另有按需弹窗 (用户点击时间同步时):
+  Ln 474: lv_mymsgbox_create(...) -> [-> C5, +1]
+
+  调用者: gui_app_gps.c x1 -> 15 个嵌套对象 (+1 按需弹窗)
+
+------------------------------------------------------------------------
+C10. canvas_helper.c  --  无 lv_*_create (纯绘制辅助函数)
+------------------------------------------------------------------------
+
+ 
+================================================================================
+  第三部分: 跨文件调用关系 (App 页面 -> Components -> 嵌套 lv_*_create 对象数)
+================================================================================
+
+  页面                  App直接  引用的组件及嵌套对象数              页面总计
+  ---------------------------------------------------------------------------
+  PAGE_MAIN              16     + status_bar(7)                       = 23
+  PAGE_APPS              19     + status_bar(7)                       = 26
+  PAGE_APP_ABOUT          2     + status_bar(7)                       =  9
+  PAGE_APP_BOOK          12     + status_bar(7)
+                                + file_explorer(7)
+                                + bookmenu C6(9)
+                                + bookshelf C7 base(5)
+                                + bookshelf C7 per_book(2*N)          = 40 + 2N
+  PAGE_APP_ARDUBOY        1     + status_bar(7)                       =  8
+  PAGE_APP_MUSIC         19     + status_bar(7)
+                                + file_explorer(7)                    = 33
+  PAGE_APP_SETTING       35     + status_bar(7)
+                                + file_explorer(7)
+                                + arc_load C4(3)
+                                + adjust_slider C3 x3(12)
+                                + alarm_list C8 base(1)
+                                + mymsgbox C5 x2(2)                   = 67 (+3 按需)
+  PAGE_APP_CALC           3     + status_bar(7)                       = 10
+  PAGE_APP_CALENDAR       3     + status_bar(7)                       = 10
+  PAGE_APP_GPS            1     + status_bar(7)
+                                + gps_table C9(15)                    = 23 (+1 按需)
+  PAGE_APP_NES            0     + status_bar(7)
+                                + file_explorer(7)                    = 14
+  PAGE_APP_FM             0     + status_bar(7)                       =  7
+  PAGE_APP_GAME           0     + status_bar(7)                       =  7
+
+  注: status_bar 和 file_explorer 是全局单例, 在 gui_port.c 初始化时创建一次,
+      所有页面共享同一实例。上表按"每个页面可见的对象"计算, 仅供参考。
+      实际内存中单例对象不会重复分配。
+
+================================================================================
+  第四部分: 全局类型汇总 (App + Components 全部 lv_*_create 调用)
+================================================================================
+
+  类型                             App直接    Components内部    总计
+  --------------------------------------------------------------------
+  lv_obj_create                     14            9             23
+  lv_label_create                   40           36             76
+  lv_btn_create                     19            6             25
+  lv_btnmatrix_create                1            1              2
+  lv_bar_create                      3            1              4
+  lv_roller_create                   3            0              3
+  lv_switch_create                   3            0              3
+  lv_slider_create                   0            3              3
+  lv_arc_create                      0            1              1
+  lv_meter_create                    1            0              1
+  lv_calendar_create                 1            0              1
+  lv_calendar_header_arrow_create    1            0              1
+  lv_canvas_create                   0            1              1
+  lv_tabview_create                  0            1              1
+  lv_img_create                      1            0              1
+  lv_qrcode_create                   1            0              1
+  lv_list_create                     1            2              3
+  lv_msgbox_create                   1            1              2
+  lv_timer_create                    3            2              5
+  --------------------------------------------------------------------
+  总计 (含 timer)                  102           64            166
+  总计 (不含 timer)                 99           62            161
+
+  注: lv_bookmenu_create/lv_bookshelf_create/lv_adjust_slider_create/
+      lv_arc_load_create/lv_alarm_list_create/lv_mymsgbox_create
+      均为项目自定义封装, 已展开为内部的 lv_*_create 统计。
+
+================================================================================
+
+
+
+
+
+

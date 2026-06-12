@@ -1,0 +1,257 @@
+================================================================================
+  _focus 函数全局指针汇总
+  扫描目录: GUI\App, GUI\Components
+  扫描日期: 2026-06-10
+================================================================================
+
+【一、所有 _focus 函数清单】(共14个, GUI\App:14, GUI\Components:0)
+
+  文件                                  函数名                  是否为空
+  ─────────────────────────────────────────────────────────────────────────
+  GUI\App\gui_main.c:450           gui_main_focus            否
+  GUI\App\gui_apps.c:209           gui_apps_focus            否
+  GUI\App\gui_app_setting.c:572    gui_setting_focus          否
+  GUI\App\gui_app_book.c:505       gui_book_focus             否
+  GUI\App\gui_app_music.c:406      gui_music_focus            否
+  GUI\App\gui_app_nes.c:87         gui_nes_focus              否
+  GUI\App\gui_app_calc.c:108       gui_calc_focus             否
+  GUI\App\gui_app_calendar.c:134   gui_calendar_focus         否
+  GUI\App\gui_app_about.c:44       gui_about_focus            否
+  GUI\App\gui_app_arduboy.c:216    gui_arduboy_focus          否
+  GUI\App\gui_app_gps.c:22         gui_gps_focus              否
+  GUI\App\gui_logo.c:68            gui_logo_focus             否
+  GUI\App\gui_app_fm.c:8           gui_fm_focus               是(空函数)
+  GUI\App\gui_app_game.c:8         gui_game_focus             是(空函数)
+
+
+【二、全局指针汇总】(共5个)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 1. file_manager  (FileExplorer_t*)                                          │
+│    声明: GUI\App\gui_inc.h:16  extern FileExplorer_t* file_manager;         │
+│    结构: GUI\Components\com_file_explorer.h:10-25                            │
+│    回调成员:                                                                 │
+│      void(*close_cb)()                                                       │
+│      void(*select_cb)(const char* file_name, const char* file_path)         │
+│    其他成员:                                                                 │
+│      file_root, re_focus_obj, pfilter, display, load_dir, parent_set        │
+│      is_show, select_once                                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ _focus 中修改该指针回调的文件:                                                │
+│                                                                              │
+│ 文件                 函数              修改的回调                             │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ gui_main.c          gui_main_focus     close_cb = file_close_cb             │
+│                                        display(DISABLE)                     │
+│                                                                              │
+│ gui_app_setting.c   gui_setting_focus  select_cb = file_select_cb           │
+│                                        close_cb  = file_close_cb            │
+│                                        display(DISABLE)                     │
+│                                        select_once = true                   │
+│                                        pfilter = ".BIN"                     │
+│                                        re_focus_obj = lv_objs->cont_setting │
+│                                                                              │
+│ gui_app_book.c      gui_book_focus     select_cb = file_select_cb           │
+│                                        close_cb  = file_close_cb            │
+│                                        display(DISABLE)                     │
+│                                        select_once = true                   │
+│                                        pfilter = ".TXT"                     │
+│                                        re_focus_obj = label_txt             │
+│                                                                              │
+│ gui_app_nes.c       gui_nes_focus      select_cb = file_select_cb           │
+│                                        close_cb  = file_close_cb            │
+│                                        display(ENABLE)                      │
+│                                        select_once = true                   │
+│                                        pfilter = ".NES"                     │
+│                                                                              │
+│ gui_app_music.c     gui_music_focus    select_cb = file_select_cb           │
+│                                        close_cb  = file_close_cb            │
+│                                        select_once = true                   │
+│                                        re_focus_obj = page_self_root        │
+│                                        pfilter = ".MP3"                     │
+│                                        (注意: 未调用 display)                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 2. status_bar  (StatusBar_t*)                                               │
+│    声明: GUI\App\gui_inc.h:17  extern StatusBar_t* status_bar;              │
+│    结构: GUI\Components\com_status_bar.h:16-28                               │
+│    回调成员:                                                                 │
+│      void(*hide_cb)()                                                        │
+│    其他成员:                                                                 │
+│      bar, bat_set, state_set, parent_set, title_set, is_show                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ _focus 中修改该指针回调的文件:                                                │
+│                                                                              │
+│ 文件                 函数              修改内容                               │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ gui_main.c          gui_main_focus     state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, DISABLE)             │
+│                                        title_set("")                        │
+│                                        (未设置 hide_cb)                      │
+│                                                                              │
+│ gui_app_setting.c   gui_setting_focus  hide_cb = status_bar_hidecb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                                                              │
+│ gui_app_book.c      gui_book_focus     hide_cb = status_bar_hidecb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                                                              │
+│ gui_app_about.c     gui_about_focus    hide_cb = static_bar_hidecb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                                                              │
+│ gui_apps.c          gui_apps_focus     state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set("APPS")                    │
+│                                        (未设置 hide_cb)                      │
+│                                                                              │
+│ gui_app_calc.c      gui_calc_focus     hide_cb = status_bar_hidecb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                                                              │
+│ gui_app_calendar.c  gui_calendar_focus hide_cb = status_bar_hidecb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                                                              │
+│ gui_app_nes.c       gui_nes_focus      hide_cb = status_bar_hidecb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                                                              │
+│ gui_app_music.c     gui_music_focus    hide_cb = statusbar_hide_cb          │
+│                                        state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        (注意: 未调用 title_set)              │
+│                                        (注意: 回调名是 statusbar_hide_cb)   │
+│                                                                              │
+│ gui_app_arduboy.c   gui_arduboy_focus  state_set(STATUS_BAR, ENABLE)        │
+│                                        state_set(TIME, ENABLE)              │
+│                                        title_set(app_names[...])            │
+│                                        (未设置 hide_cb)                      │
+│                                                                              │
+│ gui_app_gps.c       gui_gps_focus      status_bar 相关调用被 #if 0 注释掉    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 3. menu  (BookMenu_t*)                                                      │
+│    定义: GUI\App\gui_app_book.c:39  BookMenu_t* menu;                       │
+│    结构: GUI\Components\com_book_menu.h:16-25                                 │
+│    回调成员:                                                                 │
+│      void(*select)(uint8_t type)                                             │
+│    其他成员:                                                                 │
+│      menu, re_focus_obj, display, destroy, is_show                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ _focus 中修改该指针回调的文件:                                                │
+│                                                                              │
+│ 文件                 函数              修改的回调                             │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ gui_app_book.c      gui_book_focus     select = menu_select_cb              │
+│                                        re_focus_obj = label_txt             │
+│                                        display(DISABLE)                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 4. shelf  (BookShelf_t*)                                                    │
+│    定义: GUI\App\gui_app_book.c:40  BookShelf_t* shelf;                     │
+│    结构: GUI\Components\com_book_shelf.h:18-30                                │
+│    回调成员:                                                                 │
+│      void(*select)(BookInfo_t* info)                                         │
+│      void(*close)()                                                          │
+│    其他成员:                                                                 │
+│      shelf, re_focus_obj, display, destroy, save, is_show                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ _focus 中修改该指针回调的文件:                                                │
+│                                                                              │
+│ 文件                 函数              修改的回调                             │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ gui_app_book.c      gui_book_focus     select = shelf_select_cb             │
+│                                        close  = shelf_close_cb              │
+│                                        re_focus_obj = label_txt             │
+│                                        display(ENABLE)                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 5. gps_tabv  (GpsTable_t*)                                                  │
+│    定义: GUI\App\gui_app_gps.c:3  static GpsTable_t* gps_tabv = NULL;       │
+│    结构: GUI\Components\com_gps_tabview.h:7-16                                │
+│    回调成员:                                                                 │
+│      void(*gps_close_cb)()                                                    │
+│    其他成员:                                                                 │
+│      gps_root, gps_display, is_show                                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ _focus 中修改该指针回调的文件:                                                │
+│                                                                              │
+│ 文件                 函数              修改的回调                             │
+│ ─────────────────────────────────────────────────────────────────────────── │
+│ gui_app_gps.c       gui_gps_focus      gps_close_cb = close_cb              │
+│                                        gps_display(ENABLE)                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+【三、回调函数定义位置汇总】
+
+  回调函数名          定义位置(文件:行号)
+  ────────────────────────────────────────────────────────────
+  file_close_cb       gui_main.c:45
+                      gui_app_book.c:228
+                      gui_app_setting.c:173
+                      gui_app_music.c:105
+                      gui_app_nes.c:62
+                      (注意: 同名static函数，在每个.c中独立定义)
+
+  file_select_cb      gui_app_book.c:233
+                      gui_app_setting.c:155
+                      gui_app_music.c:91
+                      gui_app_nes.c:52
+                      (注意: 同名static函数，在每个.c中独立定义)
+
+  status_bar_hidecb   gui_app_book.c:152
+                      gui_app_setting.c:149
+                      gui_app_calc.c:39
+                      gui_app_calendar.c:14
+                      gui_app_nes.c:47
+                      (注意: 同名static函数，在每个.c中独立定义)
+
+  static_bar_hidecb   gui_app_about.c:3
+                      (仅 gui_about_focus 使用)
+
+  statusbar_hide_cb   gui_app_music.c:77
+                      (仅 gui_music_focus 使用, 注意命名风格不同)
+
+  menu_select_cb      gui_app_book.c:165
+                      (仅 gui_book_focus 使用)
+
+  shelf_select_cb     gui_app_book.c:208
+                      (仅 gui_book_focus 使用)
+
+  shelf_close_cb      gui_app_book.c:203
+                      (仅 gui_book_focus 使用)
+
+  close_cb            gui_app_gps.c 中定义
+                      (仅 gui_gps_focus 使用, 赋值给 gps_tabv->gps_close_cb)
+
+
+【四、关键发现】
+
+  1. file_manager 的回调 (close_cb / select_cb) 在 5 个不同页面的 _focus
+     中被重新赋值，每个页面都有自己的 static 回调实现。只有 gui_main_focus
+     仅设置 close_cb 而不设置 select_cb。
+
+  2. status_bar 的 hide_cb 在不同页面使用不同的回调:
+     - status_bar_hidecb: setting, book, calc, calendar, nes (5个页面)
+     - static_bar_hidecb: about (1个页面)
+     - statusbar_hide_cb: music (1个页面, 命名风格不一致)
+     - 未设置: main, apps, arduboy, gps (4个页面)
+
+  3. menu, shelf, gps_tabv 均只在各自唯一页面中设置回调，无跨文件竞争。
+
+  4. gui_fm_focus 和 gui_game_focus 为空函数，未操作任何全局指针。
+
+  5. GUI\Components 目录下无任何 _focus 函数。

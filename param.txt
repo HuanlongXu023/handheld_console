@@ -1,0 +1,301 @@
+================================================================================
+  TRE_Flowers 项目 — 重要结构体与全局变量汇总
+  生成日期: 2026-06-12
+================================================================================
+
+
+================================================================================
+五、硬件设备配置 (Drivers/User/devices.h)
+================================================================================
+
+[struct DeviceConfig — 设备系统配置]
+  typedef struct DeviceConfig {
+      uint32_t device_id;           // 设备ID
+      uint8_t  language_flag:1;     // 语言标志 (0:EN / 1:ZH)
+      uint8_t  font_zh_flag:1;      // 中文字库烧录标志
+      uint8_t  sound_flag:1;        // 蜂鸣器开关
+      uint8_t  alarm_flag:1;        // 闹钟开关
+      uint8_t  lcd_level:4;         // LCD 背光亮度 (0~10)
+      uint8_t  screen_close_delay;  // 屏幕关闭延时 (30~180 秒)
+      uint8_t  vs10_volume:4;       // 耳机音量 (3~13, ×10)
+      uint8_t  book_bg_color:2;     // 阅读背景颜色 (0:黑/1:白/2:护眼)
+      uint8_t  book_font_color:2;   // 阅读字体颜色 (0:黑/1:白)
+      uint16_t alarm_list[10];      // 闹钟列表 (格式: 2359=23:59)
+  } DeviceConfig_t;
+
+[struct TH_Data — 温湿度数据]
+  typedef struct TH_Data {
+      float temp;   // 温度
+      float humi;   // 湿度
+  } TH_Data_t;
+
+[struct BMP280_Data — 气压传感器数据]
+  typedef struct BMP280_Data {
+      TH_Data_t th;   // 内置温度
+      float press;    // 气压
+  } BMP280_Data_t;
+
+[全局变量]
+  extern DeviceConfig_t device_cfg;       // 设备配置 (全局)
+  extern _RTC rtc;                         // DS3231 时钟数据
+  extern BMP280_Data_t *bmp280_data;       // BMP280 数据指针
+  extern TH_Data_t *hdc1080_data;          // HDC1080 温湿度数据指针
+  extern const uint32_t font_install_flag; // 字库烧录标志
+
+
+================================================================================
+七、GUI 页面管理系统 (GUI/App/)
+================================================================================
+
+[enum PAGE_ID — 页面ID (gui_inc_def.h)]
+  enum PAGE_ID {
+      PAGE_NULL = -1, PAGE_LOGO, PAGE_MAIN, PAGE_APPS,
+      PAGE_APP_BOOK, PAGE_APP_ARDUBOY, PAGE_APP_NES,
+      PAGE_APP_GPS, PAGE_APP_CALC, PAGE_APP_CALENDAR,
+      PAGE_APP_SETTING, PAGE_APP_ABOUT
+  };
+
+[struct PageStruct_t — 页面结构体 (gui_port.h)]
+  typedef struct {
+      uint8_t page_id;
+      lv_obj_t* root;
+      page_init_handle  init_handler;    // typedef void(*)(lv_obj_t* root)
+      page_focus_handle focus_handler;   // typedef void(*)()
+  } PageStruct_t;
+
+[函数指针类型]
+  typedef void(*page_init_handle)(lv_obj_t* root);
+  typedef void(*page_focus_handle)();
+  typedef void(*page_call_handle)(void* arg, bool del);
+
+[全局变量 — gui_inc.h / gui_port.c]
+  SemaphoreHandle_t  lvgl_mutex;          // LVGL 互斥锁
+  page_call_handle   page_call_handler;   // 页面切换回调
+  FileExplorer_t*    file_manager;        // 文件管理器实例
+  StatusBar_t*       status_bar;          // 状态栏实例
+  lv_style_t         font_zh_full_16;     // 中文字体样式
+  lv_obj_t*          page_self_root;      // 当前页面根对象 (static)
+  lv_style_t         font_32/14/22;       // 字体样式 (static)
+
+[数组]
+  extern const char* app_names[];         // 应用名称 ["Book","Arduboy","NES",...]
+  extern const char* app_names_symbol[];  // 应用图标符号
+
+[static PageStruct_t 页面实例 — gui_page.c]
+  static PageStruct_t page_logo;
+  static PageStruct_t page_main;
+  static PageStruct_t page_apps;
+  static PageStruct_t page_about;
+  static PageStruct_t page_book;
+  static PageStruct_t page_arduboy;
+  static PageStruct_t page_nes;
+  static PageStruct_t page_gps;
+  static PageStruct_t page_setting;
+  static PageStruct_t page_calc;
+  static PageStruct_t page_calendar;
+
+================================================================================
+八、GUI 主页面结构体 (GUI/App/gui_main.c)
+================================================================================
+
+[struct MainObj — 主页面控件集合]
+  typedef struct MainObj {
+      lv_obj_t* cont_thp;                   // 温湿度/气压容器
+      lv_meter_indicator_t* indic_press;    // 气压表指针
+      lv_obj_t* meter_press;                // 气压表
+      lv_obj_t* label_press;                // 气压标签
+      lv_obj_t* label_date;                 // 日期标签
+      lv_obj_t* roller_hour;                // 小时滚轮
+      lv_obj_t* roller_min;                 // 分钟滚轮
+      lv_obj_t* roller_sec;                 // 秒钟滚轮
+      lv_obj_t* label_min_dot;              // 分钟分隔符 ":"
+      lv_obj_t* label_sec_dot;              // 秒钟分隔符 ":"
+      lv_obj_t* bar_sec;                    // 秒钟进度条
+      lv_obj_t* label_temp;                 // 温度标签
+      lv_obj_t* bar_temp;                   // 温度进度条
+      lv_obj_t* label_humi;                 // 湿度标签
+      lv_obj_t* bar_humi;                   // 湿度进度条
+  } MainObj_t;
+
+[全局/静态变量]
+  static MainObj_t* lv_objs;       // 主页控件集合指针
+  char* info_buff;                  // 32字节信息缓冲区
+  static lv_timer_t* lv_timer;     // LVGL定时器
+  int screen_lock_time;            // 屏幕锁定倒计时
+  bool alarm_clock_flag;           // 闹钟触发标志
+  bool alarm_clock_exit;           // 闹钟退出标志
+
+================================================================================
+九、GUI 组件结构体 (GUI/Components/)
+================================================================================
+
+[struct StatusBar_t — 状态栏 (com_status_bar.h)]
+  typedef struct {
+      lv_obj_t *bar;
+      void(*hide_cb)();
+      void(*bat_set)(uint8_t val);
+      void(*state_set)(uint8_t type, uint8_t state);
+      void(*parent_set)(lv_obj_t* parent);
+      void(*title_set)(const char* title);
+      uint8_t is_show;
+  } StatusBar_t;
+
+[struct FileExplorer_t — 文件浏览器 (com_file_explorer.h)]
+  typedef struct {
+      lv_obj_t* file_root;
+      lv_obj_t* re_focus_obj;
+      char* pfilter;                         // 扩展名过滤
+      void(*close_cb)();
+      void(*select_cb)(const char* file_name, const char* file_path);
+      void(*display)(uint8_t state);
+      void(*load_dir)(const char* path);
+      void(*parent_set)(lv_obj_t* parent);
+      uint8_t is_show;
+      bool select_once;                      // 单选后是否关闭
+  } FileExplorer_t;
+
+[struct BookMenu_t — 电子书菜单 (com_book_menu.h)]
+  typedef struct BookMenu {
+      lv_obj_t* menu;
+      lv_obj_t* re_focus_obj;
+      void(*select)(uint8_t type);           // BOOK_MENU_SHELF/SAVE/FILE/SETTING
+      void(*display)(uint8_t state);
+      void(*destroy)();
+      bool is_show;
+  } BookMenu_t;
+
+[struct BookInfo — 书籍信息 (com_book_shelf.h)]
+  typedef struct BookInfo {
+      uint8_t set_flag;        // 写入标志 (0xA5)
+      int32_t read_page;       // 已读页数
+      char file_path[256];     // 文件绝对路径
+      char file_name[128];     // 文件名
+  } BookInfo_t;
+
+[struct BookShelf — 书架组件 (com_book_shelf.h)]
+  typedef struct BookShelf {
+      lv_obj_t* shelf;
+      lv_obj_t* re_focus_obj;
+      void(*select)(BookInfo_t* info);
+      void(*close)();
+      void(*display)(uint8_t state);
+      void(*destroy)();
+      void(*save)(BookInfo_t* info);
+      bool is_show;
+  } BookShelf_t;
+
+[struct GpsTable_t — GPS选项卡 (com_gps_tabview.h)]
+  typedef struct {
+      lv_obj_t* gps_root;
+      void(*gps_display)(uint8_t state);
+      void(*gps_close_cb)();
+      bool is_show;
+  } GpsTable_t;
+
+[struct MsgParam — 消息框参数 (com_msgbox.h)]
+  typedef struct MsgParam {
+      const char* title;
+      const char* info;
+      lv_obj_t* parent;
+      lv_obj_t* re_focus_obj;
+      uint8_t msg_type;                      // MSGBOX_OK / MSGBOX_CANCEL
+  } MsgParam_t;
+  typedef void(*msgbox_cb)(uint8_t index, uint8_t type);
+
+[struct AdjustBarParam — 滑块组件参数 (com_adjust_slider.h)]
+  typedef struct AdjustBarParam {
+      uint8_t type;
+      uint8_t range_min;
+      uint8_t range_max;
+      uint8_t init_val;
+      uint8_t slide_gap;
+      lv_obj_t* re_focus_obj;
+      const char* title;
+  } AdjustBarParam_t;
+  typedef void(*lv_adjust_slider_cb)(uint8_t type, uint8_t val);
+
+================================================================================
+十、按键/输入 (Drivers/HardWare/key.h)
+================================================================================
+
+[union FC_GamePad_TypeDef — FC游戏手柄按键映射]
+  typedef union _FC_GamePad_TypeDef {
+      u8 ctrlval;              // 整体字节值 (1=未按下, 0=按下)
+      struct {
+          u8 a:1;              // A 键
+          u8 b:1;              // B 键
+          u8 select:1;         // Select 键
+          u8 start:1;          // Start 键
+          u8 up:1;             // 上
+          u8 down:1;           // 下
+          u8 left:1;           // 左
+          u8 right:1;          // 右
+      } b;
+  } FC_GamePad_TypeDef;
+
+  [全局变量]
+  extern FC_GamePad_TypeDef fcpad;
+
+
+
+================================================================================
+十三、工具库结构体 (Utils/)
+================================================================================
+
+[A] 计算器 (Utils/Calc/calculator.h)
+  typedef struct Data_Struct {           // 数据栈
+      double inf[100];
+      int top;
+  } Data;
+  typedef struct Symbol_Struct {         // 操作符栈
+      char inf[100];
+      int top;
+  } Sym;
+  typedef struct TAB {                   // 按键映射表
+      int number;
+      char ch;
+  } Book;
+  typedef void(*CalcResultUpdateHandler)(char *enter_str, double result);
+
+[B] 链表 (Utils/List/list_c.h)
+  typedef enum { LIST_HEAD, LIST_TAIL } list_direction_t;
+
+  typedef struct list_node {             // 链表结点
+      struct list_node *prev;
+      struct list_node *next;
+      void *val;
+  } list_node_t;
+
+  typedef struct {                       // 链表
+      list_node_t *head;
+      list_node_t *tail;
+      unsigned int len;
+      void (*free)(void *val);
+      int (*match)(void *a, void *b);
+  } list_t;
+
+  typedef struct {                       // 链表迭代器
+      list_node_t *next;
+      list_direction_t direction;
+  } list_iterator_t;
+
+[C] UTC时间转换 (Utils/UTC/utc.h)
+  typedef struct {
+      uint16_t year;    // 年份
+      uint8_t month;    // 月份
+      uint8_t day;      // 日期
+      uint8_t hour;     // 小时
+      uint8_t min;      // 分钟
+      uint8_t sec;      // 秒钟
+  } NmeaTime_t;
+
+[D] UTF8编码转换 (Utils/Utf8/utf8.h)
+  int encUtf8ToUcs2Len(const unsigned char* utf8, int utf8_len, unsigned char *unic);
+  int encUcs2ToUtf8Len(const unsigned char* unic, int unic_len, unsigned char *utf8);
+  int encUtf8ToGbkLen(const unsigned char* utf8, int utf8_len, unsigned char *gbk);
+  int encGbkToUtf8Len(const unsigned char* gbk, int gbk_len, unsigned char *utf8);
+
+[E] 电子书阅读器 (Utils/Text/text.h)
+  enum { TEXT_READ_PREV, TEXT_READ_NEXT };
+
+

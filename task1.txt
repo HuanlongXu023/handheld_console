@@ -1,0 +1,317 @@
+================================================================================
+  FreeRTOS 任务汇总 — FreeRTOS\App
+  平台: STM32F407  |  系统时钟: 168MHz  |  configTICK_RATE_HZ: 1000
+  扫描日期: 2026-06-10
+================================================================================
+
+【任务管理架构】
+  项目使用自定义封装 os_task.c，核心思路:
+    - os_task_init()   → 直接 xTaskCreate 创建 task_detect
+    - os_task_start()  → 将 OTS_t 描述符发到 task_queue
+    - task_detect      → 从 task_queue 接收, 调用 xTaskCreate() 创建任务
+    - os_task_stop()   → vTaskSuspend()
+    - 已创建任务记录在链表 os_tasks 中
+
+  调用链:
+    os_task_add(OTS_t) → xQueueSend(task_queue) → detect_task → xTaskCreate()
+
+
+================================================================================
+  一、用户任务 (通过 OTS_t 框架管理, 共 9 个)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 1. task_detect — 任务管理器守护任务                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     detect_task                                                    │
+│ 创建文件:     FreeRTOS\App\os_task.c:87                                     │
+│ 创建语句:     xTaskCreate((TaskFunction_t)detect_task, "task_detect",       │
+│                           TASK_DETECT_STACK_SIZE, NULL,                     │
+│                           TASK_DETECT_PRIO, TaskDetect_Handler)             │
+│ 创建时机:     os_task_init() 被 main() 调用时 (Core\Src\main.c:139)          │
+│               在 vTaskStartScheduler() 之前创建, 是第一个用户任务             │
+│ 优先级:       1                                                              │
+│ 栈大小:       512 words (2048 bytes)                                         │
+│ 周期性:       是 — 无限循环, 阻塞在 xQueueReceive(task_queue, portMAX_DELAY) │
+│               收到 OTS_t 后立即 xTaskCreate, 然后 vTaskDelay(5) 进入下一轮    │
+│ 销毁:         永不销毁                                                        │
+│ 说明:         这是整个系统的任务工厂, 所有 os_task_start() 最终都由它处理      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 2. idle_task — 用户空闲任务 【未启用】                                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     idle_task                                                      │
+│ OTS_t定义:    Core\Src\main.c:70   OTS_t ots_idle;                          │
+│ OTS_t填充:    Core\Src\main.c:141-146                                        │
+│ 创建语句:     os_task_start(&ots_idle) ← 在 main.c:151 被注释掉, 从未执行    │
+│ 优先级:       10                                                             │
+│ 栈大小:       512 words                                                      │
+│ 周期性:       否 — 一次性任务, 延时 1000ms 后 break 退出循环                   │
+│ 销毁:         任务函数结束时调用 vTaskDelete(*ots_idle.taskHandler) (main.c:224)│
+│               但该任务从未被创建, 所以此代码也从未执行                          │
+│ 状态:         ★ 已定义但未启用                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 3. gps_task — GPS NMEA 数据解析任务                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     gps_task                                                        │
+│ OTS_t定义:    Drivers\User\atgm336h.c:9  static OTS_t ots_gps;              │
+│ OTS_t填充:    Drivers\User\atgm336h.c:31-36 (atgm336_init 函数内)            │
+│ 创建语句:     os_task_start(&ots_gps)  at  atgm336h.c:44                     │
+│ 创建时机:     atgm336_init() 被 main() 调用时 (Core\Src\main.c:149)           │
+│               在 vTaskStartScheduler() 之前投入队列, 调度器启动后由            │
+│               task_detect 实际创建                                            │
+│ 优先级:       2                                                              │
+│ 栈大小:       1024 words (4096 bytes)                                        │
+│ 周期性:       是 — 二值信号量驱动, 无限循环                                    │
+│               阻塞: xSemaphoreTake(xSemaphoreGPS, portMAX_DELAY)             │
+│               运行: while(gps_run_flag) 循环轮询 NMEA_process_task()          │
+│               轮询间隔: vTaskDelay(500) → 每 500ms 解析一次 GPS 数据           │
+│ 销毁:         永不销毁                                                        │
+│ 同步控制:     atgm336_start() → xSemaphoreGive → 开始轮询                     │
+│              atgm336_stop()  → gps_run_flag=false → 停止轮询                  │
+│ 编译条件:     #if CONFIG_ENABLE_GPS                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 4. gui_handle — LVGL GUI 主循环任务                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     gui_handle_task                                                 │
+│ OTS_t定义:    GUI\App\gui_port.c:16  static OTS_t ots_gui_handle;            │
+│ OTS_t填充:    GUI\App\gui_port.c:214-219 (gui_port_init 函数内)               │
+│ 创建语句:     os_task_start(&ots_gui_handle)  at  gui_port.c:264              │
+│ 创建时机:     gui_port_init() 内 gui_task_state(ENABLE) 调用时                │
+│               → gui_port_init() 在 main.c:150 被调用                          │
+│ 优先级:       3                                                              │
+│ 栈大小:       1024 words (4096 bytes)                                        │
+│ 周期性:       是 — 每 5ms 调用一次 lv_task_handler(), 无限循环                 │
+│ 暂停:         gui_task_state(DISABLE) → os_task_stop(&ots_gui_handle)        │
+│               在 NES/Arduboy 游戏运行时暂停, 让出 CPU                          │
+│ 恢复:         gui_task_state(ENABLE) → os_task_start(&ots_gui_handle)        │
+│               游戏退出后恢复                                                  │
+│ 销毁:         永不销毁 (仅暂停/恢复)                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 5. gui_tick — LVGL 时基节拍任务                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     gui_tick_task                                                   │
+│ OTS_t定义:    GUI\App\gui_port.c:17  static OTS_t ots_gui_tick;              │
+│ OTS_t填充:    GUI\App\gui_port.c:221-226 (gui_port_init 函数内)               │
+│ 创建语句:     os_task_start(&ots_gui_tick)  at  gui_port.c:265                │
+│ 创建时机:     与 gui_handle 同时, gui_task_state(ENABLE) 时启动               │
+│ 优先级:       3                                                              │
+│ 栈大小:       1024 words (4096 bytes)                                        │
+│ 周期性:       是 — 每 2ms 调用一次 lv_tick_inc(2), 无限循环                    │
+│ 暂停:         gui_task_state(DISABLE) → os_task_stop(&ots_gui_tick)          │
+│ 恢复:         gui_task_state(ENABLE) → os_task_start(&ots_gui_tick)          │
+│ 销毁:         永不销毁 (仅暂停/恢复)                                           │
+│ 说明:         为 LVGL 动画/定时器提供时间基准, 2ms 周期意味着                    │
+│               LVGL 时间精度为 500Hz                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 6. font — 中文字库安装任务 【一次性任务】                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     font_install_task                                               │
+│ OTS_t定义:    GUI\App\gui_app_setting.c:50  static OTS_t ots_install;        │
+│ OTS_t填充:    GUI\App\gui_app_setting.c:163-168 (file_select_cb 回调内)       │
+│ 创建语句:     os_task_start(&ots_install)  at  gui_app_setting.c:170          │
+│ 创建时机:     用户在设置页面通过文件管理器选择 .BIN 字库文件后触发              │
+│               file_manager->select_cb → file_select_cb → os_task_start        │
+│ 优先级:       2                                                              │
+│ 栈大小:       1024 words (4096 bytes)                                        │
+│ 周期性:       否 — 一次性任务, 执行完毕后不复存在                               │
+│ 任务流程:     ① 从 SD 卡打开字库文件                                          │
+│              ② 循环: f_read 4KB → W25QXX_Write 写入 SPI Flash                │
+│              ③ 更新进度弧形条 (lv_label_set_text)                             │
+│              ④ 写入完成 → 校验 → 写安装标志 → System_Reset() 重启系统           │
+│ 销毁:         调用 System_Reset() 复位 MCU, 整个系统重启                       │
+│               函数末尾的 vTaskDelete(*ots_install.taskHandler)                 │
+│               位于 System_Reset() 之后, 永远不会执行到                          │
+│ 注意:         该任务每次触发都会通过 os_task_start 重新创建,                    │
+│               因为上次的 ots_install 任务在系统复位后已不存在                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 7. nes — NES 红白机模拟器任务                                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     nes_task                                                        │
+│ OTS_t定义:    GUI\App\gui_app_nes.c:10  static OTS_t ots_nes;                │
+│ OTS_t填充:    GUI\App\gui_app_nes.c:76-81 (gui_nes_init 函数内)               │
+│ 创建语句:     os_task_start(&ots_nes)  at  gui_app_nes.c:83                   │
+│ 创建时机:     gui_nes_init() 被 page_create 调用时 (首次进入 NES 页面)         │
+│               如果 ots_nes.taskHandler != NULL 则不会重复创建                   │
+│ 优先级:       2                                                              │
+│ 栈大小:       512 words (2048 bytes)                                         │
+│ 周期性:       是 — 二值信号量驱动, 无限循环                                    │
+│               阻塞: xSemaphoreTake(xSemaphoreNes, portMAX_DELAY)              │
+│               运行: nes_load() 启动模拟器 → 游戏主循环 → 退出恢复 GUI           │
+│               空闲: vTaskDelay(1) 等待下一次信号量                              │
+│ 销毁:         永不销毁                                                        │
+│               for(;;) 后的 vTaskDelete(*ots_nes.taskHandler) 是死代码, 不可达   │
+│ 同步控制:     file_select_cb 选择 .NES 文件 → xSemaphoreGive → 启动模拟器       │
+│              模拟器运行时暂停 GUI: gui_task_state(DISABLE)                     │
+│              模拟器退出后恢复 GUI: gui_task_state(ENABLE)                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 8. mp3 — MP3 音乐播放任务                                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     mp3_task                                                        │
+│ OTS_t定义:    GUI\App\gui_app_music.c:11  static OTS_t ots_music;             │
+│ OTS_t填充:    GUI\App\gui_app_music.c:395-400 (gui_music_init 函数内)         │
+│ 创建语句:     os_task_start(&ots_music)  at  gui_app_music.c:402              │
+│ 创建时机:     gui_music_init() 被 page_create 调用时 (首次进入音乐页面)         │
+│               如果 ots_music.taskHandler != NULL 则不会重复创建                 │
+│ 优先级:       1                                                              │
+│ 栈大小:       256 words (1024 bytes)                                         │
+│ 周期性:       是 — 二值信号量驱动, 无限循环                                    │
+│               阻塞: xSemaphoreTake(xSemaphoreMusic, portMAX_DELAY)            │
+│               播放: MP3_Play() → while(isFileOpen) 循环喂数据                   │
+│               喂数据: 轮询 VS1053 DREQ 引脚 → MP3_Feeder() 通过 SPI 发送        │
+│               空闲: vTaskDelay(5) 等待下一次信号量                              │
+│ 销毁:         永不销毁                                                        │
+│               for(;;) 后的 vTaskDelete(NULL) 是死代码, 不可达                   │
+│ 同步控制:     file_select_cb 选择 .MP3 文件 → xSemaphoreGive → 开始播放         │
+│              播放完毕后 player_end() 重置状态, 回到阻塞等待                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 9. arduboy — Arduboy 游戏模拟器任务                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     arduboy_task                                                     │
+│ OTS_t定义:    GUI\App\gui_app_arduboy.c:17  static OTS_t ots_arduboy;         │
+│ OTS_t填充:    GUI\App\gui_app_arduboy.c:204-209 (gui_arduboy_init 函数内)     │
+│ 创建语句:     os_task_start(&ots_arduboy)  at  gui_app_arduboy.c:211          │
+│ 创建时机:     gui_arduboy_init() 被 page_create 调用时 (首次进入 Arduboy 页面)  │
+│               如果 ots_arduboy.taskHandler != NULL 则不会重复创建               │
+│ 优先级:       2                                                              │
+│ 栈大小:       256 words (1024 bytes)                                         │
+│ 周期性:       是 — 二值信号量驱动, 无限循环                                    │
+│               阻塞: xSemaphoreTake(xSemaphoreArduboy, portMAX_DELAY)          │
+│               运行: arduboy.begin() 初始化 → 15fps 游戏循环 → KEY_EXIT 退出     │
+│               填充: vTaskDelay(5) 等待下一次信号量                              │
+│ 销毁:         永不销毁                                                        │
+│ 同步控制:     用户选择游戏 → bg_set_state(DISABLE) → 动画完成                  │
+│               → anim_ready_cb → xSemaphoreGive → 启动游戏                      │
+│               游戏运行时暂停 GUI: gui_task_state(DISABLE)                      │
+│               按 EXIT 退出 → gui_task_state(ENABLE) 恢复 GUI                    │
+│ 支持游戏:     ButtonTest, Snake, FlappyBall, Dino                              │
+│ 帧缓冲:       256×128×2 = 65536 bytes, 分配在外部 SRAM (mymalloc SRAMEX)       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+  二、FreeRTOS 内核内置任务 (vTaskStartScheduler 自动创建, 共 2 个)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 10. IDLE — 内核空闲任务                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     prvIdleTask                                                     │
+│ 创建位置:     Middlewares\Third_Party\FreeRTOS\src\tasks.c:2031               │
+│ 创建语句:     xTaskCreate(prvIdleTask, "IDLE", ...)                           │
+│ 创建时机:     vTaskStartScheduler() 内部自动创建 (Core\Src\main.c:155)         │
+│ 优先级:       0 (最低)                                                        │
+│ 栈大小:       configMINIMAL_STACK_SIZE = 130 words                            │
+│ 周期性:       是 — CPU 空闲时运行, 无限循环                                    │
+│ 销毁:         永不销毁 (FreeRTOS 必须存在)                                     │
+│ 说明:         在无其他任务就绪时执行, 可用于低功耗模式 (configUSE_IDLE_HOOK=0   │
+│               本项目未使用 Idle Hook)                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 11. Tmr Svc — 软件定时器服务任务                                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 任务函数:     prvTimerTask                                                     │
+│ 创建位置:     Middlewares\Third_Party\FreeRTOS\src\timers.c:267               │
+│ 创建语句:     xTaskCreate(prvTimerTask, "Tmr Svc", ...)                       │
+│ 创建时机:     vTaskStartScheduler() 内部自动创建 (因为 configUSE_TIMERS=1)      │
+│ 优先级:       2 (configTIMER_TASK_PRIORITY)                                   │
+│ 栈大小:       260 words (configTIMER_TASK_STACK_DEPTH = 130*2)                │
+│ 周期性:       是 — 处理 FreeRTOS 软件定时器回调队列, 无限循环                   │
+│ 销毁:         永不销毁                                                         │
+│ 说明:         虽然 configUSE_TIMERS=1, 但项目实际未使用 xTimerCreate,            │
+│               所以此任务的定时器队列始终为空, 仅消耗少量 CPU 检查队列             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+  三、任务调度时序
+================================================================================
+
+  main() 执行顺序:
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │ 1. HAL_Init / SystemClock_Config / 各外设 MX_Init                    │
+  │ 2. device_init()                                                     │
+  │ 3. os_task_init()           ← 创建 task_detect + task_queue           │
+  │ 4. 填充 ots_idle             ← (但 os_task_start 被注释, 不生效)       │
+  │ 5. MP3_Init()                ← VS1053 初始化                          │
+  │ 6. atgm336_init()            ← 填充 ots_gps + os_task_start(&ots_gps) │
+  │ 7. gui_port_init()           ← 填充 ots_gui_handle/tick                │
+  │    └─ gui_task_state(ENABLE) ← os_task_start 两个 GUI 任务             │
+  │ 8. atgm336_start()           ← xSemaphoreGive 启动 GPS 任务            │
+  │ 9. vTaskStartScheduler()     ← ★ 调度器启动, 此后任务开始运行           │
+  │    ├─ 创建 IDLE (优先级0)                                              │
+  │    ├─ 创建 Tmr Svc (优先级2)                                           │
+  │    ├─ task_detect 开始运行 → 从队列取 OTS → 创建 gps/gui_handle/gui_tick│
+  │    └─ 各任务按优先级抢占执行...                                         │
+  │                                                                        │
+  │ 10. 后续页面首次访问时 (page_create):                                   │
+  │     gui_xxx_init() → os_task_start → 创建 nes/mp3/arduboy              │
+  │ 11. 用户触发时:                                                        │
+  │     file_select_cb → os_task_start → 创建 font                         │
+  └──────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+  四、任务生命周期总结
+================================================================================
+
+  类型              任务          创建时刻                    销毁/停止
+  ─────────────────────────────────────────────────────────────────────────
+  永久守护          task_detect   os_task_init()              永不销毁
+  永久守护          Tmr Svc       vTaskStartScheduler()       永不销毁
+  永久守护          IDLE          vTaskStartScheduler()       永不销毁
+
+  常驻 (可暂停)     gui_handle    gui_task_state(ENABLE)       os_task_stop 暂停
+                    gui_tick      gui_task_state(ENABLE)       os_task_stop 暂停
+
+  常驻 (信号量)     gps_task      atgm336_init()               永不销毁
+                    nes           gui_nes_init()               永不销毁
+                    mp3           gui_music_init()             永不销毁
+                    arduboy       gui_arduboy_init()           永不销毁
+
+  一次性            font          用户选择字库文件后             System_Reset() 复位
+
+  未启用            idle_task     (从未创建)                   —
+
+
+================================================================================
+  五、优先级分布
+================================================================================
+
+  优先级    任务             说明
+  ──────────────────────────────────────────────────────
+  3 (最高)  gui_handle       保证 UI 流畅, 每 5ms 响应
+            gui_tick         保证 LVGL 时基精确, 每 2ms
+
+  2         gps_task         GPS 数据解析, 500ms 周期
+            font             字库安装, 一次性大 I/O
+            nes              NES 模拟, 游戏运行时独占
+            arduboy          Arduboy 模拟, 15fps 游戏循环
+            Tmr Svc          内核定时器服务
+
+  1         task_detect      任务管理器, 低优先级后台
+            mp3              MP3 播放喂数据, 后台
+
+  0 (最低)  IDLE             CPU 空闲时运行
+
+  10        idle_task        (未启用)
+
+  设计意图: GUI 任务优先级最高 → 界面永远不卡顿.
+            应用任务同优先级 2 → 时间片轮转.
+            播放/管理优先级最低 → 不抢占交互体验.

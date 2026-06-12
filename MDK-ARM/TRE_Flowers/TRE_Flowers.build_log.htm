@@ -1,0 +1,1800 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.24.2.0
+Copyright (C) 2017 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: f 15058204812@163.com, f, LIC=X96CK-ZMQ9Y-DYWV3-AQKZG-2IWF2-795LT
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.24.1
+Toolchain Path:  D:\download_any\keil5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 5 (build 528)
+Assembler:       Armasm.exe V5.06 update 5 (build 528)
+Linker/Locator:  ArmLink.exe V5.06 update 5 (build 528)
+Library Manager: ArmAr.exe V5.06 update 5 (build 528)
+Hex Converter:   FromElf.exe V5.06 update 5 (build 528)
+CPU DLL:         SARMCM3.DLL V5.24.1
+Dialog DLL:      DCM.DLL V1.16.0.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.1.0
+Dialog DLL:      TCM.DLL V1.32.0.0
+ 
+<h2>Project:</h2>
+C:\Users\15058\Desktop\TRE_Flowers\MDK-ARM\TRE_Flowers.uvprojx
+Project File Date:  06/03/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\download_any\keil5\ARM\ARMCC\Bin'
+*** Warning: Using Microlib and C++ file(s) might cause the linker to fail !
+  
+Rebuild target 'TRE_Flowers'
+assembling startup_stm32f407xx.s...
+compiling hal_handler.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Core\Src\hal_handler.c(3): warning:  #1-D: last line of file ends without a newline
+  tim_t7_handle tim_t7_handler;
+..\Core\Src\hal_handler.c: 2 warnings, 0 errors
+compiling sdio.c...
+compiling stm32f4xx_hal_timebase_tim.c...
+compiling usb_otg.c...
+compiling stm32f4xx_hal_msp.c...
+compiling gpio.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Core/Src/gpio.c: 1 warning, 0 errors
+compiling dma.c...
+compiling i2c.c...
+compiling rng.c...
+compiling usart.c...
+compiling fsmc.c...
+compiling spi.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Core/Src/spi.c: 1 warning, 0 errors
+compiling heap_4.c...
+compiling port.c...
+compiling tim.c...
+compiling stm32f4xx_it.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Core/Src/stm32f4xx_it.c: 1 warning, 0 errors
+compiling main.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+../Core/Src/main.c(77): warning:  #177-D: function "arduboy_update"  was declared but never referenced
+  static void arduboy_update(const unsigned char *image);
+../Core/Src/main.c(78): warning:  #177-D: function "arduboy_delay"  was declared but never referenced
+  static void arduboy_delay(int ms);
+../Core/Src/main.c: 22 warnings, 0 errors
+compiling bsp_driver_sd.c...
+compiling croutine.c...
+compiling event_groups.c...
+compiling list.c...
+compiling queue.c...
+compiling stream_buffer.c...
+compiling tasks.c...
+compiling timers.c...
+compiling lv_disp.c...
+compiling cc936.c...
+compiling lv_event.c...
+..\Middlewares\Third_Party\Lvgl\master\src\core\lv_event.c(120): warning:  #188-D: enumerated type mixed with another type
+      return e->code & ~LV_EVENT_PREPROCESS;
+..\Middlewares\Third_Party\Lvgl\master\src\core\lv_event.c: 1 warning, 0 errors
+compiling lv_group.c...
+compiling lv_indev.c...
+compiling lv_indev_scroll.c...
+compiling lv_obj.c...
+compiling lv_obj_class.c...
+compiling lv_obj_draw.c...
+compiling lv_obj_pos.c...
+compiling lv_obj_scroll.c...
+compiling lv_obj_style.c...
+compiling lv_obj_style_gen.c...
+compiling lv_obj_tree.c...
+compiling lv_refr.c...
+compiling lv_draw.c...
+compiling lv_theme.c...
+compiling lv_draw_arc.c...
+compiling lv_draw_img.c...
+compiling lv_draw_label.c...
+compiling lv_draw_line.c...
+compiling syscall.c...
+compiling lv_draw_rect.c...
+compiling sd_diskio.c...
+compiling lv_draw_triangle.c...
+compiling lv_draw_mask.c...
+compiling lv_img_cache.c...
+compiling lv_img_buf.c...
+compiling lv_img_decoder.c...
+compiling lv_draw_sw.c...
+compiling ff_gen_drv.c...
+compiling lv_draw_sw_arc.c...
+compiling lv_draw_sw_dither.c...
+compiling sram_test.c...
+compiling lv_draw_sw_blend.c...
+compiling fatfs.c...
+compiling lv_draw_sw_gradient.c...
+compiling diskio.c...
+compiling lv_draw_sw_img.c...
+compiling lv_draw_sw_polygon.c...
+compiling lv_draw_sw_letter.c...
+compiling lv_draw_sw_line.c...
+compiling lv_calendar_header_arrow.c...
+compiling lv_extra.c...
+compiling lv_animimg.c...
+compiling lv_calendar_header_dropdown.c...
+compiling lv_draw_sw_rect.c...
+..\Middlewares\Third_Party\Lvgl\master\src\draw\sw\lv_draw_sw_rect.c(239): warning:  #546-D: transfer of control bypasses initialization of:
+            variable "mask_any_center"  (declared at line 286)
+          goto bg_clean_up;
+          ^
+..\Middlewares\Third_Party\Lvgl\master\src\draw\sw\lv_draw_sw_rect.c: 1 warning, 0 errors
+compiling lv_calendar.c...
+compiling lcd_test.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Test\lcd_test.c: 1 warning, 0 errors
+compiling lv_imgbtn.c...
+compiling lv_keyboard.c...
+compiling lv_list.c...
+compiling lv_menu.c...
+compiling lv_chart.c...
+compiling lv_msgbox.c...
+compiling lv_tileview.c...
+compiling lv_meter.c...
+compiling lv_spinbox.c...
+compiling os_task.c...
+..\FreeRTOS\App\os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+..\FreeRTOS\App\os_task.c(22): warning:  #1293-D: assignment in condition
+  	while ((p_node = list_iterator_next(it))) {
+..\FreeRTOS\App\os_task.c(43): warning:  #177-D: variable "task_state"  was declared but never referenced
+  	eTaskState task_state;
+..\FreeRTOS\App\os_task.c(44): warning:  #177-D: variable "p"  was declared but never referenced
+  	list_node_t *p = NULL;
+..\FreeRTOS\App\os_task.c(146): warning:  #550-D: variable "task_state"  was set but never used
+  	eTaskState task_state;
+..\FreeRTOS\App\os_task.c: 5 warnings, 0 errors
+compiling lv_spinner.c...
+compiling lv_tabview.c...
+compiling lv_span.c...
+..\Middlewares\Third_Party\Lvgl\master\src\extra\widgets\span\lv_span.c(881): warning:  #546-D: transfer of control bypasses initialization of:
+            variable "align"  (declared at line 885)
+              goto Next_line_init;
+              ^
+..\Middlewares\Third_Party\Lvgl\master\src\extra\widgets\span\lv_span.c: 1 warning, 0 errors
+compiling lv_font.c...
+compiling lv_font_fmt_txt.c...
+..\Middlewares\Third_Party\Lvgl\master\src\font\lv_font_fmt_txt.c(137): warning:  #111-D: statement is unreachable
+      return NULL;
+..\Middlewares\Third_Party\Lvgl\master\src\font\lv_font_fmt_txt.c: 1 warning, 0 errors
+compiling lv_font_dejavu_16_persian_hebrew.c...
+compiling lv_flex.c...
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\flex\lv_flex.c(97): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_FLEX_MAIN_PLACE = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\flex\lv_flex.c(98): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_FLEX_CROSS_PLACE = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\flex\lv_flex.c(99): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_FLEX_TRACK_PLACE = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\flex\lv_flex.c: 3 warnings, 0 errors
+compiling lv_grid.c...
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(134): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_COLUMN_DSC_ARRAY = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(135): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_ROW_DSC_ARRAY = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(136): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_COLUMN_ALIGN = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(137): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_ROW_ALIGN = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(139): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_CELL_ROW_SPAN = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(140): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_CELL_ROW_POS = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(141): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_CELL_COLUMN_SPAN = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(142): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_CELL_COLUMN_POS = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(143): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_CELL_X_ALIGN = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(144): warning:  #188-D: enumerated type mixed with another type
+      LV_STYLE_GRID_CELL_Y_ALIGN = lv_style_register_prop() | 
+V_STYLE_PROP_LAYOUT_REFR;
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(589): warning:  #188-D: enumerated type mixed with another type
+      lv_grid_align_t col_align = get_cell_col_align(item);
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c(590): warning:  #188-D: enumerated type mixed with another type
+      lv_grid_align_t row_align = get_cell_row_align(item);
+..\Middlewares\Third_Party\Lvgl\master\src\extra\layouts\grid\lv_grid.c: 12 warnings, 0 errors
+compiling lv_theme_default.c...
+..\Middlewares\Third_Party\Lvgl\master\src\extra\themes\default\lv_theme_default.c(213): warning:  #188-D: enumerated type mixed with another type
+..\Middlewares\Third_Party\Lvgl\master\src\extra\themes\default\lv_theme_default.c: 1 warning, 0 errors
+compiling ff.c...
+compiling lv_font_montserrat_10.c...
+compiling lv_font_montserrat_8.c...
+compiling lv_font_montserrat_12_subpx.c...
+compiling lv_font_montserrat_12.c...
+compiling lv_font_loader.c...
+compiling lv_font_montserrat_14.c...
+compiling lv_font_montserrat_16.c...
+compiling lv_font_montserrat_18.c...
+compiling lv_port_indev.c...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Lvgl\lv_port_indev.c(218): warning:  #177-D: variable "last_x"  was declared but never referenced
+      static lv_coord_t last_x = 0;
+..\Lvgl\lv_port_indev.c(219): warning:  #177-D: variable "last_y"  was declared but never referenced
+      static lv_coord_t last_y = 0;
+..\Lvgl\lv_port_indev.c(407): warning:  #177-D: variable "last_btn"  was declared but never referenced
+      static uint8_t last_btn = 0;
+..\Lvgl\lv_port_indev.c(427): warning:  #177-D: variable "i"  was declared but never referenced
+      uint8_t i;
+..\Lvgl\lv_port_indev.c(210): warning:  #177-D: function "touchpad_init"  was declared but never referenced
+  static void touchpad_init(void)
+..\Lvgl\lv_port_indev.c(216): warning:  #177-D: function "touchpad_read"  was declared but never referenced
+  static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
+..\Lvgl\lv_port_indev.c(237): warning:  #177-D: function "touchpad_is_pressed"  was declared but never referenced
+  static bool touchpad_is_pressed(void)
+..\Lvgl\lv_port_indev.c(245): warning:  #177-D: function "touchpad_get_xy"  was declared but never referenced
+  static void touchpad_get_xy(lv_coord_t * x, lv_coord_t * y)
+..\Lvgl\lv_port_indev.c(258): warning:  #177-D: function "mouse_init"  was declared but never referenced
+  static void mouse_init(void)
+..\Lvgl\lv_port_indev.c(264): warning:  #177-D: function "mouse_read"  was declared but never referenced
+  static void mouse_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
+..\Lvgl\lv_port_indev.c(280): warning:  #177-D: function "mouse_is_pressed"  was declared but never referenced
+  static bool mouse_is_pressed(void)
+..\Lvgl\lv_port_indev.c(371): warning:  #177-D: function "encoder_init"  was declared but never referenced
+  static void encoder_init(void)
+..\Lvgl\lv_port_indev.c(377): warning:  #177-D: function "encoder_read"  was declared but never referenced
+  static void encoder_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
+..\Lvgl\lv_port_indev.c(385): warning:  #177-D: function "encoder_handler"  was declared but never referenced
+  static void encoder_handler(void)
+..\Lvgl\lv_port_indev.c(398): warning:  #177-D: function "button_init"  was declared but never referenced
+  static void button_init(void)
+..\Lvgl\lv_port_indev.c(404): warning:  #177-D: function "button_read"  was declared but never referenced
+  static void button_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
+..\Lvgl\lv_port_indev.c(425): warning:  #177-D: function "button_get_pressed_id"  was declared but never referenced
+  static int8_t button_get_pressed_id(void)
+..\Lvgl\lv_port_indev.c(442): warning:  #177-D: function "button_is_pressed"  was declared but never referenced
+  static bool button_is_pressed(uint8_t id)
+..\Lvgl\lv_port_indev.c: 19 warnings, 0 errors
+compiling lv_font_montserrat_20.c...
+compiling lv_font_montserrat_24.c...
+compiling lvgl_test.c...
+..\Test\lvgl_test.h(11): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Test\lvgl_test.c(98): warning:  #1-D: last line of file ends without a newline
+  }
+..\Test\lvgl_test.c: 2 warnings, 0 errors
+compiling lv_font_montserrat_22.c...
+compiling lv_font_montserrat_28.c...
+compiling lv_font_montserrat_28_compressed.c...
+compiling lv_font_montserrat_26.c...
+compiling lv_font_montserrat_30.c...
+compiling lv_port_disp.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Lvgl\lv_port_disp.c: 1 warning, 0 errors
+compiling lv_font_montserrat_34.c...
+compiling lv_font_montserrat_36.c...
+compiling lv_font_montserrat_38.c...
+compiling lv_font_montserrat_32.c...
+compiling lv_font_montserrat_42.c...
+compiling lv_font_montserrat_40.c...
+compiling lv_font_montserrat_44.c...
+compiling lv_hal_tick.c...
+compiling lv_font_montserrat_48.c...
+compiling lv_font_montserrat_46.c...
+compiling lv_font_simsun_16_cjk.c...
+compiling lv_anim_timeline.c...
+compiling lv_font_unscii_8.c...
+compiling lv_async.c...
+compiling lv_font_unscii_16.c...
+compiling lv_anim.c...
+compiling lv_hal_indev.c...
+compiling lv_area.c...
+compiling lv_hal_disp.c...
+..\Middlewares\Third_Party\Lvgl\master\src\hal\lv_hal_disp.c(573): warning:  #188-D: enumerated type mixed with another type
+      return disp->driver->rotated;
+..\Middlewares\Third_Party\Lvgl\master\src\hal\lv_hal_disp.c: 1 warning, 0 errors
+compiling lv_bidi.c...
+compiling lv_color.c...
+compiling lv_fs.c...
+compiling lv_gc.c...
+compiling lv_log.c...
+compiling lv_ll.c...
+compiling lv_math.c...
+compiling lv_lru.c...
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_lru.c(313): warning:  #68-D: integer conversion resulted in a change of sign
+      uint32_t i = 0, min_index = -1;
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_lru.c(314): warning:  #68-D: integer conversion resulted in a change of sign
+      uint64_t min_access_count = -1;
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_lru.c: 2 warnings, 0 errors
+compiling lv_mem.c...
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_mem.c(311): warning:  #111-D: statement is unreachable
+      return NULL;
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_mem.c: 1 warning, 0 errors
+compiling lv_templ.c...
+compiling lv_printf.c...
+compiling lv_style.c...
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_style.c(74): warning:  #188-D: enumerated type mixed with another type
+      return act_id;
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_style.c: 1 warning, 0 errors
+compiling lv_style_gen.c...
+compiling lv_timer.c...
+compiling lv_utils.c...
+compiling lv_tlsf.c...
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_tlsf.c(898): warning:  #68-D: integer conversion resulted in a change of sign
+          offset_to_block(pool, -(int)block_header_overhead);
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_tlsf.c(1000): warning:  #68-D: integer conversion resulted in a change of sign
+      block = offset_to_block(mem, -(tlsfptr_t)block_header_overhead);
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_tlsf.c(1018): warning:  #68-D: integer conversion resulted in a change of sign
+      block_header_t * block = offset_to_block(pool, -(int)block_header_overhead);
+..\Middlewares\Third_Party\Lvgl\master\src\misc\lv_tlsf.c: 3 warnings, 0 errors
+compiling lv_txt_ap.c...
+compiling lv_btn.c...
+compiling lv_txt.c...
+compiling lv_bar.c...
+compiling lv_arc.c...
+compiling lv_objx_templ.c...
+compiling lv_checkbox.c...
+compiling lv_btnmatrix.c...
+compiling lv_line.c...
+compiling lv_canvas.c...
+compiling lv_img.c...
+compiling lv_dropdown.c...
+compiling lv_label.c...
+compiling lv_switch.c...
+compiling lv_roller.c...
+compiling lv_slider.c...
+compiling tjpgd.c...
+compiling lv_table.c...
+compiling lv_textarea.c...
+compiling lv_gridnav.c...
+compiling lv_sjpg.c...
+compiling nes_crc32.c...
+compiling lv_png.c...
+compiling lv_qrcode.c...
+compiling qrcodegen.c...
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\qrcode\qrcodegen.c(278): warning:  #188-D: enumerated type mixed with another type
+  	applyMask(tempBuffer, qrcode, mask);
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\qrcode\qrcodegen.c(279): warning:  #188-D: enumerated type mixed with another type
+  	drawFormatBits(ecl, mask, qrcode);
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\qrcode\qrcodegen.c: 2 warnings, 0 errors
+assembling 6502.s...
+compiling lodepng.c...
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\png\lodepng.c(2556): warning:  #111-D: statement is unreachable
+    return 0; /*Shouldn't reach this*/
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\png\lodepng.c(2566): warning:  #111-D: statement is unreachable
+    return 0; /*Shouldn't reach this*/
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\png\lodepng.c(5486): warning:  #186-D: pointless comparison of unsigned integer with zero
+    if(strategy >= LFS_ZERO && strategy <= LFS_FOUR) {
+..\Middlewares\Third_Party\Lvgl\master\src\extra\libs\png\lodepng.c: 3 warnings, 0 errors
+compiling stm32f4xx_hal_dma_ex.c...
+compiling stm32f4xx_hal_dma.c...
+compiling stm32f4xx_hal_pwr.c...
+compiling stm32f4xx_hal_gpio.c...
+compiling stm32f4xx_hal_flash_ex.c...
+compiling stm32f4xx_hal_flash_ramfunc.c...
+compiling arduboy_core.c...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.h(47): warning:  #1295-D: Deprecated declaration width - give arg types
+  uint8_t width();
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.h(48): warning:  #1295-D: Deprecated declaration height - give arg types
+  uint8_t height();
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.c: 4 warnings, 0 errors
+compiling stm32f4xx_hal_flash.c...
+compiling arduboy.c...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.h(47): warning:  #1295-D: Deprecated declaration width - give arg types
+  uint8_t width();
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.h(48): warning:  #1295-D: Deprecated declaration height - give arg types
+  uint8_t height();
+..\Middlewares\Third_Party\Arduboy\src\arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Arduboy\src\arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Arduboy\src\ab_logo.h(28): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(21): warning:  #1295-D: Deprecated declaration begin - give arg types
+  void begin();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(22): warning:  #1295-D: Deprecated declaration beginNoLogo - give arg types
+  void beginNoLogo();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(23): warning:  #1295-D: Deprecated declaration bootLogo - give arg types
+  void bootLogo();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(24): warning:  #1295-D: Deprecated declaration clear - give arg types
+  void clear();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(25): warning:  #1295-D: Deprecated declaration display - give arg types
+  void display();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(48): warning:  #1295-D: Deprecated declaration getBuffer - give arg types
+  unsigned char* getBuffer();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(49): warning:  #1295-D: Deprecated declaration initRandomSeed - give arg types
+  void initRandomSeed();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(53): warning:  #1295-D: Deprecated declaration nextFrame - give arg types
+  
+ool nextFrame();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(55): warning:  #1295-D: Deprecated declaration cpuLoad - give arg types
+  int cpuLoad();
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(80): warning:  #940-D: missing return statement at end of non-void function "write" 
+  }
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c(150): warning:  #550-D: variable "remaining"  was set but never used
+    uint8_t remaining;
+..\Middlewares\Third_Party\Arduboy\src\arduboy.c: 17 warnings, 0 errors
+compiling nes_apu.c...
+..\Middlewares\Third_Party\Nes\nes_main.h(66): warning:  #1295-D: Deprecated declaration nes_emulate_frame - give arg types
+  void nes_emulate_frame();
+..\Middlewares\Third_Party\Nes\nes_apu.c: 1 warning, 0 errors
+compiling nes_mapper.c...
+..\Middlewares\Third_Party\Nes\nes_main.h(66): warning:  #1295-D: Deprecated declaration nes_emulate_frame - give arg types
+  void nes_emulate_frame();
+..\Middlewares\Third_Party\Nes\nes_mapper.c: 1 warning, 0 errors
+compiling stm32f4xx_hal_rcc_ex.c...
+compiling nes_ppu.c...
+..\Middlewares\Third_Party\Nes\nes_main.h(66): warning:  #1295-D: Deprecated declaration nes_emulate_frame - give arg types
+  void nes_emulate_frame();
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Middlewares\Third_Party\Nes\nes_ppu.c: 2 warnings, 0 errors
+compiling stm32f4xx_hal_rcc.c...
+compiling nes_main.c...
+..\Middlewares\Third_Party\Nes\nes_main.h(66): warning:  #1295-D: Deprecated declaration nes_emulate_frame - give arg types
+  void nes_emulate_frame();
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Middlewares\Third_Party\Nes\nes_main.c: 18 warnings, 0 errors
+compiling lv_fs_fatfs.c...
+compiling stm32f4xx_hal_pwr_ex.c...
+compiling stm32f4xx_hal_cortex.c...
+compiling stm32f4xx_hal_uart.c...
+compiling stm32f4xx_hal_exti.c...
+compiling stm32f4xx_hal_tim_ex.c...
+compiling stm32f4xx_hal_pcd.c...
+compiling stm32f4xx_hal.c...
+compiling stm32f4xx_ll_fsmc.c...
+compiling stm32f4xx_hal_tim.c...
+compiling stm32f4xx_hal_sram.c...
+compiling stm32f4xx_ll_sdmmc.c...
+compiling stm32f4xx_hal_rng.c...
+compiling stm32f4xx_hal_i2c_ex.c...
+compiling stm32f4xx_hal_sd.c...
+compiling stm32f4xx_hal_spi.c...
+compiling stm32f4xx_hal_pcd_ex.c...
+compiling stm32f4xx_hal_i2c.c...
+compiling system_stm32f4xx.c...
+compiling stm32f4xx_ll_usb.c...
+compiling ads1110.c...
+..\Drivers\HardWare\ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+..\Drivers\HardWare\ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+..\Drivers\HardWare\ads1110.c(35): warning:  #1-D: last line of file ends without a newline
+  }
+..\Drivers\HardWare\ads1110.c: 3 warnings, 0 errors
+compiling tea5767.c...
+..\Drivers\HardWare\tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\HardWare\tea5767.c: 1 warning, 0 errors
+compiling at24cxx.c...
+compiling vs10xx.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Drivers\HardWare\vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+..\Drivers\HardWare\vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+..\Drivers\HardWare\vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+..\Drivers\HardWare\vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+..\Drivers\HardWare\vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+..\Drivers\HardWare\vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+..\Drivers\HardWare\vs10xx.c(56): warning:  #940-D: missing return statement at end of non-void function "spi_setspeed_low" 
+  }
+..\Drivers\HardWare\vs10xx.c(62): warning:  #940-D: missing return statement at end of non-void function "spi_setspeed_high" 
+  }
+..\Drivers\HardWare\vs10xx.c: 10 warnings, 0 errors
+compiling stm32_ds3231.c...
+..\Drivers\HardWare\stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+..\Drivers\HardWare\stm32_ds3231.c: 1 warning, 0 errors
+compiling sram.c...
+compiling libNMEA.c...
+..\Drivers\HardWare\libNMEA.c(89): warning:  #111-D: statement is unreachable
+  	return NMEA_ERROR;
+..\Drivers\HardWare\libNMEA.c(109): warning:  #111-D: statement is unreachable
+  	return NMEA_ERROR;
+..\Drivers\HardWare\libNMEA.c(129): warning:  #1293-D: assignment in condition
+  	while ((message = strchr(message, ','))) {
+..\Drivers\HardWare\libNMEA.c(360): warning:  #1293-D: assignment in condition
+  	while ((p_node = list_iterator_next(it))) {
+..\Drivers\HardWare\libNMEA.c(62): warning:  #550-D: variable "speed_fall_barrier"  was set but never used
+  static float speed_fall_barrier;	/**< Barrier of decreasing speed*/
+..\Drivers\HardWare\libNMEA.c: 5 warnings, 0 errors
+compiling lcd_2inch.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Drivers\HardWare\lcd_2inch.c: 1 warning, 0 errors
+compiling bmp280.c...
+compiling hdc1080.c...
+..\Drivers\HardWare\hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\HardWare\hdc1080.c(14): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  	if (tmp>100.0) tmp = 100.0f;
+..\Drivers\HardWare\hdc1080.c(103): warning:  #1-D: last line of file ends without a newline
+  }
+..\Drivers\HardWare\hdc1080.c: 3 warnings, 0 errors
+compiling font_symbol_14.c...
+compiling font_symbol_32.c...
+compiling MorningGlory.c...
+compiling key.c...
+..\Drivers\HardWare\buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\HardWare\key.c(65): warning:  #1-D: last line of file ends without a newline
+  }
+..\Drivers\HardWare\key.c: 2 warnings, 0 errors
+compiling buzzer.c...
+..\Drivers\HardWare\buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\HardWare\buzzer.c: 11 warnings, 0 errors
+compiling recoder.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+..\Drivers\User\recoder.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif 
+..\Drivers\User\recoder.c: 8 warnings, 0 errors
+compiling fm.c...
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\User\fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+..\Drivers\User\fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\User\fm.c(81): warning:  #1-D: last line of file ends without a newline
+  }
+..\Drivers\User\fm.c: 4 warnings, 0 errors
+compiling lcd.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Drivers\User\lcd.c: 1 warning, 0 errors
+compiling w25q16.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+..\Drivers\HardWare\w25q16.c: 1 warning, 0 errors
+compiling atgm336h.c...
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+..\Drivers\User\atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+..\Drivers\User\atgm336h.c(38): warning:  #177-D: variable "time_out"  was declared but never referenced
+  	uint8_t time_out;
+..\Drivers\User\atgm336h.c: 3 warnings, 0 errors
+compiling player.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+..\Drivers\User\player.c(29): warning:  #111-D: statement is unreachable
+  	return false;
+..\Drivers\User\player.c(119): warning:  #940-D: missing return statement at end of non-void function "MP3_GetSeconds" 
+  }
+..\Drivers\User\player.c(6): warning:  #550-D: variable "mp3FileSize"  was set but never used
+  static uint32_t mp3FileSize;
+..\Drivers\User\player.c(13): warning:  #177-D: variable "fs"  was declared but never referenced
+  static FATFS fs;
+..\Drivers\User\player.c(19): warning:  #177-D: function "mp3_tim_task"  was declared but never referenced
+  static void mp3_tim_task(void);
+..\Drivers\User\player.c: 13 warnings, 0 errors
+compiling malloc.c...
+compiling device.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+..\Drivers\User\atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\User\fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+..\Drivers\User\fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Drivers\User\device.c: 11 warnings, 0 errors
+compiling songti_zh_16.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Fonts\songti_zh_16.c: 11 warnings, 0 errors
+compiling gui_main.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Test/lvgl_test.h(11): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+..\GUI\App\gui_main.c: 21 warnings, 0 errors
+compiling com_status_bar.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+..\GUI\Components\com_status_bar.c(83): warning:  #177-D: variable "low_bat_count"  was declared but never referenced
+  	static uint8_t low_bat_count = 0;
+..\GUI\Components\com_status_bar.c: 13 warnings, 0 errors
+compiling com_file_expolrer.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+..\GUI\Components\com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_file_expolrer.c(277): warning:  #177-D: variable "obj"  was declared but never referenced
+  	lv_obj_t* obj;
+..\GUI\Components\com_file_expolrer.c(382): warning:  #177-D: variable "index"  was declared but never referenced
+  	int index = 0;
+..\GUI\Components\com_file_expolrer.c: 15 warnings, 0 errors
+compiling gui_logo.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_logo.c(71): warning:  #1-D: last line of file ends without a newline
+  }
+..\GUI\App\gui_logo.c(5): warning:  #177-D: function "anim_w_cb"  was declared but never referenced
+  static void anim_w_cb(void *var, int32_t v)
+..\GUI\App\gui_logo.c: 16 warnings, 0 errors
+compiling gui_port.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_port.c(45): warning:  #1293-D: assignment in condition
+  	while ((p_node = list_iterator_next(it))) {
+..\GUI\App\gui_port.c(106): warning:  #767-D: conversion from pointer to smaller integer
+  	uint8_t id = (uint8_t)arg;
+..\GUI\App\gui_port.c(54): warning:  #177-D: function "page_remove"  was declared but never referenced
+  static void page_remove(uint8_t id)
+..\GUI\App\gui_port.c(201): warning:  #177-D: function "gui_memlog_task"  was declared but never referenced
+  static void gui_memlog_task(lv_timer_t *timer)
+..\GUI\App\gui_port.c: 18 warnings, 0 errors
+compiling canvas_helper.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\canvas_helper.c: 11 warnings, 0 errors
+compiling com_gps_tabview.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_gps_tabview.c(65): warning:  #1295-D: Deprecated declaration tab_satellite_map_update - give arg types
+  static void tab_satellite_map_update();
+..\GUI\Components\com_gps_tabview.c(210): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		len = cos((gsv->elev * 1.0f * 
+I) / 180.0f)* CANVAS_CIRCLE_R;
+..\GUI\Components\com_gps_tabview.c(211): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		x = sin((gsv->azi * 1.0f * 
+I) / 180.0f) * len;
+..\GUI\Components\com_gps_tabview.c(212): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		y = -cos((gsv->azi * 1.0f * 
+I) / 180.0f) * len;
+..\GUI\Components\com_gps_tabview.c: 15 warnings, 0 errors
+compiling com_alarm_list.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_alarm_list.c(96): warning:  #767-D: conversion from pointer to smaller integer
+  			uint8_t index = (uint8_t)lv_obj_get_user_data(time_cont);
+..\GUI\Components\com_alarm_list.c: 12 warnings, 0 errors
+compiling com_book_menu.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_book_menu.c: 11 warnings, 0 errors
+compiling gui_apps.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_apps.c: 14 warnings, 0 errors
+compiling com_msgbox.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_msgbox.c(55): warning:  #940-D: missing return statement at end of non-void function "lv_mymsgbox_create" 
+  }
+..\GUI\Components\com_msgbox.c: 12 warnings, 0 errors
+compiling com_arc_load.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_arc_load.c: 11 warnings, 0 errors
+compiling com_book_shelf.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_book_shelf.c(145): warning:  #550-D: variable "info_addr"  was set but never used
+  	uint16_t info_addr;
+..\GUI\Components\com_book_shelf.c(193): warning:  #767-D: conversion from pointer to smaller integer
+  			id = (uint8_t)lv_obj_get_user_data(child);
+..\GUI\Components\com_book_shelf.c(291): warning:  #767-D: conversion from pointer to smaller integer
+  					obj_id = (uint8_t)lv_obj_get_user_data(obj);
+..\GUI\Components\com_book_shelf.c(318): warning:  #177-D: variable "btn"  was declared but never referenced
+  	lv_obj_t* btn;
+..\GUI\Components\com_book_shelf.c: 15 warnings, 0 errors
+compiling com_adjust_slider.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\Components\com_adjust_slider.c: 11 warnings, 0 errors
+compiling utf8.c...
+..\Utils\Utf8\utf8.c(99): warning:  #111-D: statement is unreachable
+              break;
+..\Utils\Utf8\utf8.c: 1 warning, 0 errors
+compiling list_node.c...
+..\Utils\List\list_node.c(17): warning:  #1293-D: assignment in condition
+    if (!(self = 
+IST_MALLOC(
+RAMIN, sizeof(list_node_t))))
+..\Utils\List\list_node.c(23): warning:  #1-D: last line of file ends without a newline
+  }
+..\Utils\List\list_node.c: 2 warnings, 0 errors
+compiling list.c...
+..\Utils\List\list.c(17): warning:  #1293-D: assignment in condition
+    if (!(self = 
+IST_MALLOC(
+RAMIN, sizeof(list_t))))
+..\Utils\List\list.c(142): warning:  #1293-D: assignment in condition
+    while ((node = list_iterator_next(it))) {
+..\Utils\List\list.c: 2 warnings, 0 errors
+compiling utc.c...
+compiling gui_page.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_page.c(4): warning:  #177-D: variable "page_logo"  was declared but never referenced
+  static PageStruct_t page_logo = {
+..\GUI\App\gui_page.c(10): warning:  #177-D: variable "page_main"  was declared but never referenced
+  static PageStruct_t page_main = {
+..\GUI\App\gui_page.c(16): warning:  #177-D: variable "page_apps"  was declared but never referenced
+  static PageStruct_t page_apps = {
+..\GUI\App\gui_page.c(22): warning:  #177-D: variable "page_about"  was declared but never referenced
+  static PageStruct_t page_about = {
+..\GUI\App\gui_page.c(34): warning:  #177-D: variable "page_book"  was declared but never referenced
+  static PageStruct_t page_book = {
+..\GUI\App\gui_page.c(46): warning:  #177-D: variable "page_arduboy"  was declared but never referenced
+  static PageStruct_t page_arduboy = {
+..\GUI\App\gui_page.c(52): warning:  #177-D: variable "page_nes"  was declared but never referenced
+  static PageStruct_t page_nes = {
+..\GUI\App\gui_page.c(58): warning:  #177-D: variable "page_gps"  was declared but never referenced
+  static PageStruct_t page_gps = {
+..\GUI\App\gui_page.c(64): warning:  #177-D: variable "page_setting"  was declared but never referenced
+  static PageStruct_t page_setting = {
+..\GUI\App\gui_page.c(70): warning:  #177-D: variable "page_calc"  was declared but never referenced
+  static PageStruct_t page_calc = {
+..\GUI\App\gui_page.c(76): warning:  #177-D: variable "page_calendar"  was declared but never referenced
+  static PageStruct_t page_calendar = {
+..\GUI\App\gui_page.c: 25 warnings, 0 errors
+compiling sys.c...
+compiling list_iterator.c...
+..\Utils\List\list_iterator.c(31): warning:  #1293-D: assignment in condition
+    if (!(self = 
+IST_MALLOC(
+RAMIN, sizeof(list_iterator_t))))
+..\Utils\List\list_iterator.c: 1 warning, 0 errors
+compiling calculator.c...
+..\Utils\Calc\calculator.c(343): warning:  #940-D: missing return statement at end of non-void function "Op_Compare" 
+  }
+..\Utils\Calc\calculator.c: 1 warning, 0 errors
+compiling gui_app_about.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_about.c: 14 warnings, 0 errors
+compiling Food.cpp...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Snake\Food.cpp: 3 warnings, 0 errors
+compiling SnakePort.cpp...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Snake\SnakePort.h(18): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Snake\SnakePort.cpp: 4 warnings, 0 errors
+compiling FlappyBall.c...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(47): warning:  #1295-D: Deprecated declaration width - give arg types
+  uint8_t width();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(48): warning:  #1295-D: Deprecated declaration height - give arg types
+  uint8_t height();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\FlappyBall\FlappyBall.h(6): warning:  #1295-D: Deprecated declaration flappyball_init - give arg types
+  void flappyball_init();
+..\Arduboy_Game\FlappyBall\FlappyBall.h(7): warning:  #1295-D: Deprecated declaration flappyball_loop - give arg types
+  void flappyball_loop();
+..\Arduboy_Game\FlappyBall\FlappyBall.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\FlappyBall\FlappyBall.c(92): warning:  #186-D: pointless comparison of unsigned integer with zero
+    if (ballFlapper < 0) { ballFlapper = BALL_RADIUS; }  // Flapper starts at the top of the ball
+..\Arduboy_Game\FlappyBall\FlappyBall.c(284): warning:  #186-D: pointless comparison of unsigned integer with zero
+        if (gameScoreY >= 0) { // If the score will still be on the screen
+..\Arduboy_Game\FlappyBall\FlappyBall.c(59): warning:  #177-D: function "copy_str"  was declared but never referenced
+  static void copy_str(const char* str)
+..\Arduboy_Game\FlappyBall\FlappyBall.c: 11 warnings, 0 errors
+compiling ArduboyButtons.c...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(47): warning:  #1295-D: Deprecated declaration width - give arg types
+  uint8_t width();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(48): warning:  #1295-D: Deprecated declaration height - give arg types
+  uint8_t height();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Buttons\ArduboyButtons.h(6): warning:  #1295-D: Deprecated declaration arduboy_btn_init - give arg types
+  void arduboy_btn_init();
+..\Arduboy_Game\Buttons\ArduboyButtons.h(7): warning:  #1295-D: Deprecated declaration arduboy_btn_loop - give arg types
+  void arduboy_btn_loop();
+..\Arduboy_Game\Buttons\ArduboyButtons.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Buttons\ArduboyButtons.c(50): warning:  #1-D: last line of file ends without a newline
+  }
+..\Arduboy_Game\Buttons\ArduboyButtons.c: 9 warnings, 0 errors
+compiling Dino.c...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(47): warning:  #1295-D: Deprecated declaration width - give arg types
+  uint8_t width();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(48): warning:  #1295-D: Deprecated declaration height - give arg types
+  uint8_t height();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/Arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Dino\Dino.h(6): warning:  #1295-D: Deprecated declaration dino_init - give arg types
+  void dino_init();
+..\Arduboy_Game\Dino\Dino.h(7): warning:  #1295-D: Deprecated declaration dino_loop - give arg types
+  void dino_loop();
+..\Arduboy_Game\Dino\Dino.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Dino\Dino.c(233): warning:  #1-D: last line of file ends without a newline
+  }
+..\Arduboy_Game\Dino\Dino.c: 9 warnings, 0 errors
+compiling gui_app_book.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_book.c(329): warning:  #767-D: conversion from pointer to smaller integer
+  					device_cfg.book_bg_color = (uint8_t)lv_obj_get_user_data(obj);
+..\GUI\App\gui_app_book.c(339): warning:  #767-D: conversion from pointer to smaller integer
+  					device_cfg.book_font_color = (uint8_t)lv_obj_get_user_data(obj);
+..\GUI\App\gui_app_book.c: 16 warnings, 0 errors
+compiling gui_app_nes.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Nes/nes_main.h(66): warning:  #1295-D: Deprecated declaration nes_emulate_frame - give arg types
+  void nes_emulate_frame();
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+..\GUI\App\gui_app_nes.c(44): warning:  #111-D: statement is unreachable
+  	vTaskDelete(*ots_nes.taskHandler);
+..\GUI\App\gui_app_nes.c: 22 warnings, 0 errors
+compiling Snake.cpp...
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Arduboy_Game\Snake\Snake.cpp: 3 warnings, 0 errors
+compiling gui_app_gps.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_gps.h(6): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_gps.c(5): warning:  #177-D: function "status_bar_hidecb"  was declared but never referenced
+  static void status_bar_hidecb()
+..\GUI\App\gui_app_gps.c: 16 warnings, 0 errors
+compiling gui_app_setting.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_setting.h(7): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+..\GUI\App\gui_app_setting.c(63): warning:  #177-D: variable "addr"  was declared but never referenced
+  	uint32_t addr = 0;
+..\GUI\App\gui_app_setting.c: 22 warnings, 0 errors
+compiling gui_app_arduboy.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(39): warning:  #47-D: incompatible redefinition of macro "WHITE"  (declared at line 67 of "../Drivers/HardWare/lcd_2inch.h")
+  #define WHITE 1 //< lit pixel
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(40): warning:  #47-D: incompatible redefinition of macro "BLACK"  (declared at line 68 of "../Drivers/HardWare/lcd_2inch.h")
+  #define BLACK 0 //< unlit pixel
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(47): warning:  #1295-D: Deprecated declaration width - give arg types
+  uint8_t width();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(48): warning:  #1295-D: Deprecated declaration height - give arg types
+  uint8_t height();
+../Middlewares/Third_Party/Arduboy/src/arduboy_core.h(51): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Middlewares/Third_Party/Arduboy/src/arduboy.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Arduboy_Game/Buttons/ArduboyButtons.h(6): warning:  #1295-D: Deprecated declaration arduboy_btn_init - give arg types
+  void arduboy_btn_init();
+../Arduboy_Game/Buttons/ArduboyButtons.h(7): warning:  #1295-D: Deprecated declaration arduboy_btn_loop - give arg types
+  void arduboy_btn_loop();
+../Arduboy_Game/Buttons/ArduboyButtons.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Arduboy_Game/Snake/SnakePort.h(10): warning:  #1295-D: Deprecated declaration snake_init - give arg types
+  	extern void snake_init();
+../Arduboy_Game/Snake/SnakePort.h(11): warning:  #1295-D: Deprecated declaration snake_loop - give arg types
+  	extern void snake_loop();
+../Arduboy_Game/Snake/SnakePort.h(18): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Arduboy_Game/FlappyBall/FlappyBall.h(6): warning:  #1295-D: Deprecated declaration flappyball_init - give arg types
+  void flappyball_init();
+../Arduboy_Game/FlappyBall/FlappyBall.h(7): warning:  #1295-D: Deprecated declaration flappyball_loop - give arg types
+  void flappyball_loop();
+../Arduboy_Game/FlappyBall/FlappyBall.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Arduboy_Game/Dino/Dino.h(6): warning:  #1295-D: Deprecated declaration dino_init - give arg types
+  void dino_init();
+../Arduboy_Game/Dino/Dino.h(7): warning:  #1295-D: Deprecated declaration dino_loop - give arg types
+  void dino_loop();
+../Arduboy_Game/Dino/Dino.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/vs10xx.h(25): warning:  #1295-D: Deprecated declaration VS1053_Init - give arg types
+  
+ool VS1053_Init();
+../Drivers/HardWare/vs10xx.h(26): warning:  #1295-D: Deprecated declaration VS1053_Reset - give arg types
+  void VS1053_Reset();
+../Drivers/HardWare/vs10xx.h(27): warning:  #1295-D: Deprecated declaration VS1053_SoftReset - give arg types
+  
+ool VS1053_SoftReset();
+../Drivers/HardWare/vs10xx.h(31): warning:  #1295-D: Deprecated declaration VS1053_AutoResync - give arg types
+  
+ool VS1053_AutoResync();
+../Drivers/HardWare/vs10xx.h(34): warning:  #1295-D: Deprecated declaration VS1053_IsBusy - give arg types
+  
+ool VS1053_IsBusy();
+../Drivers/HardWare/vs10xx.h(35): warning:  #1295-D: Deprecated declaration VS1053_ApplyFlacPlugin - give arg types
+  
+ool VS1053_ApplyFlacPlugin();
+..\GUI\App\gui_app_arduboy.c(236): warning:  #177-D: variable "err"  was declared but never referenced
+  	static BaseType_t err = pdFALSE;
+..\GUI\App\gui_app_arduboy.c(242): warning:  #177-D: variable "index"  was declared but never referenced
+  	uint16_t index = 0;
+..\GUI\App\gui_app_arduboy.c: 40 warnings, 0 errors
+compiling gui_app_calendar.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_calendar.c: 14 warnings, 0 errors
+compiling gui_app_calc.c...
+../Core/Inc/hal_handler.h(4): warning:  #1295-D: Deprecated declaration dma1_stream4_handler - give arg types
+  void dma1_stream4_handler();
+../Drivers/HardWare/ads1110.h(14): warning:  #1295-D: Deprecated declaration ADS1110_Read - give arg types
+  uint16_t ADS1110_Read();
+../Drivers/HardWare/ads1110.h(15): warning:  #1295-D: Deprecated declaration ADS1110_Get_Voltage - give arg types
+  float ADS1110_Get_Voltage();
+../Drivers/HardWare/stm32_ds3231.h(75): warning:  #1295-D: Deprecated declaration DS3231_ClearAlarm1 - give arg types
+  
+ool DS3231_ClearAlarm1();
+../FreeRTOS/App/os_task.h(22): warning:  #1295-D: Deprecated declaration os_task_init - give arg types
+  void os_task_init();
+../Drivers/User/atgm336h.h(12): warning:  #1295-D: Deprecated declaration get_gps_data - give arg types
+  NMEA_data* get_gps_data();
+../Drivers/HardWare/tea5767.h(73): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/User/fm.h(9): warning:  #1295-D: Deprecated declaration FM_init - give arg types
+  void FM_init();
+../Drivers/User/fm.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/buzzer.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Drivers/HardWare/hdc1080.h(50): warning:  #1-D: last line of file ends without a newline
+  #endif
+../GUI/Components/com_status_bar.h(30): warning:  #1295-D: Deprecated declaration status_bar_instance - give arg types
+  StatusBar_t* status_bar_instance();
+../GUI/Components/com_file_explorer.h(27): warning:  #1295-D: Deprecated declaration file_explorer_instance - give arg types
+  FileExplorer_t* file_explorer_instance();
+../GUI/Components/com_file_explorer.h(29): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\GUI\App\gui_app_calc.c: 14 warnings, 0 errors
+linking...
+Program Size: Code=300004 RO-data=427292 RW-data=3732 ZI-data=1235572  
+FromELF: creating hex file...
+".\TRE_Flowers\TRE_Flowers.axf" - 0 Error(s), 644 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.0.1.pack
+                ARM.CMSIS.5.0.1
+                CMSIS (Cortex Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.0.1
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32F4xx_DFP.2.17.1.pack
+                Keil.STM32F4xx_DFP.2.17.1
+                STMicroelectronics STM32F4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_TRE_Flowers
+  D:\download_any\keil5\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include
+  D:\download_any\keil5\ARM\PACK\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:5.0.1
+Build Time Elapsed:  00:01:26
+</pre>
+</body>
+</html>
